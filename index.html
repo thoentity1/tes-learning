@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081827">
+  <meta name="description" content="TES Learning — employee learning, development and training management.">
+  <title>TES Learning | Learning Hub</title>
+  <style>
+    :root {
+      --navy: #081827;
+      --navy-2: #0d2235;
+      --navy-3: #142d43;
+      --panel: #10263a;
+      --panel-2: #173249;
+      --teal: #21c7b7;
+      --teal-soft: #9af0e6;
+      --text: #f2f7fa;
+      --muted: #9bb0c0;
+      --line: rgba(180, 211, 225, .13);
+      --gold: #e6bd72;
+      --danger: #ff8e8e;
+      --shadow: 0 18px 45px rgba(0,0,0,.22);
+      --radius: 17px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #071522; color: var(--text); font-family: Inter, Segoe UI, Arial, sans-serif; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 248px minmax(0,1fr); }
+    .sidebar { background: #091b2b; border-right: 1px solid var(--line); padding: 25px 17px 20px; display: flex; flex-direction: column; gap: 27px; }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 9px 13px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(145deg, var(--teal), #0b8f91); color: #05202b; font-weight: 900; letter-spacing: -1px; box-shadow: 0 8px 22px #21c7b733; }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .08em; line-height: 1.2; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; letter-spacing: .19em; font-weight: 600; }
+    .nav-label { color: #71899b; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; padding: 0 11px 9px; }
+    .nav { display: grid; gap: 5px; }
+    .nav a { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; color: #b4c5d1; font-size: 13px; transition: .18s ease; }
+    .nav a:hover, .nav a.active { background: #15354a; color: #fff; }
+    .nav a.active { box-shadow: inset 3px 0 var(--teal); }
+    .nav-icon { width: 20px; text-align: center; color: var(--teal); font-size: 16px; }
+    .sidebar-bottom { margin-top: auto; border-top: 1px solid var(--line); padding: 17px 10px 0; color: #7890a2; font-size: 11px; line-height: 1.7; }
+    .sidebar-bottom strong { color: var(--teal-soft); font-weight: 700; }
+    main { min-width: 0; padding: 25px clamp(18px,3vw,43px) 38px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 27px; }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb b { color: var(--teal-soft); font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: #c9d8e1; cursor: pointer; }
+    .profile { display: flex; align-items: center; gap: 10px; padding-left: 8px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #24566a; color: #baf8ef; font-size: 12px; font-weight: 800; }
+    .profile-name { font-size: 12px; font-weight: 700; }
+    .profile-role { display: block; color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .hero { position: relative; overflow: hidden; border: 1px solid rgba(33,199,183,.2); border-radius: 21px; padding: clamp(25px,4vw,43px); background: radial-gradient(circle at 82% 20%, rgba(33,199,183,.19), transparent 29%), linear-gradient(112deg,#12334a 0%,#102b41 50%,#0c263b 100%); box-shadow: var(--shadow); }
+    .hero:after { content: ""; position: absolute; width: 270px; height: 270px; border: 1px solid rgba(124,230,218,.13); border-radius: 50%; right: 5%; top: -120px; box-shadow: 0 0 0 28px rgba(124,230,218,.025),0 0 0 58px rgba(124,230,218,.02); }
+    .eyebrow { color: var(--teal-soft); font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font-size: clamp(27px,3vw,38px); margin: 12px 0 10px; letter-spacing: -.035em; }
+    .hero p { max-width: 570px; margin: 0; color: #b5c9d6; font-size: 14px; line-height: 1.7; }
+    .hero-row { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .primary-btn { border: 0; border-radius: 10px; background: var(--teal); color: #06212b; font-weight: 800; font-size: 12px; padding: 12px 17px; cursor: pointer; box-shadow: 0 8px 22px #21c7b72b; }
+    .primary-btn:hover { background: #52e0d2; }
+    .outline-btn { border: 1px solid rgba(155,240,230,.35); border-radius: 10px; background: rgba(8,24,39,.25); color: #d7f8f3; font-size: 12px; font-weight: 700; padding: 11px 15px; cursor: pointer; }
+    .quick-actions { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin: 19px 0 27px; }
+    .quick-card { display: flex; align-items: center; gap: 13px; min-height: 75px; padding: 15px; border-radius: 13px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; text-align: left; color: var(--text); transition: .18s ease; }
+    .quick-card:hover { transform: translateY(-2px); border-color: rgba(33,199,183,.45); background: #143149; }
+    .quick-icon { flex: 0 0 37px; height: 37px; display: grid; place-items: center; border-radius: 11px; color: var(--teal-soft); background: #1a4653; font-size: 17px; }
+    .quick-card strong { display: block; font-size: 12px; }
+    .quick-card small { display: block; color: var(--muted); font-size: 10px; margin-top: 5px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 29px 0 14px; }
+    .section-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+    .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .text-link { border: 0; background: none; color: var(--teal-soft); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .search-wrap { position: relative; width: min(310px,100%); }
+    .search-wrap input { width: 100%; padding: 11px 14px 11px 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); outline: none; font-size: 12px; }
+    .search-wrap input:focus { border-color: var(--teal); }
+    .search-wrap span { position: absolute; left: 13px; top: 9px; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+    .stat { padding: 16px 18px; border: 1px solid var(--line); background: var(--panel); border-radius: 13px; }
+    .stat-label { color: var(--muted); font-size: 11px; }
+    .stat-value { display: flex; align-items: baseline; gap: 7px; margin-top: 9px; font-size: 25px; font-weight: 800; }
+    .stat-value small { color: var(--teal-soft); font-size: 10px; font-weight: 600; }
+    .stat-foot { margin-top: 7px; color: #8299a9; font-size: 10px; }
+    .course-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .course-card { overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); transition: .18s ease; }
+    .course-card:hover { transform: translateY(-3px); border-color: rgba(33,199,183,.35); }
+    .course-art { min-height: 104px; display: flex; align-items: end; justify-content: space-between; padding: 15px; background: linear-gradient(130deg,#1a5360,#17364e); position: relative; }
+    .course-art.alt { background: linear-gradient(130deg,#56466e,#233c59); }
+    .course-art.gold { background: linear-gradient(130deg,#80623a,#394253); }
+    .course-art.coral { background: linear-gradient(130deg,#854b50,#3e3a55); }
+    .course-art.blue { background: linear-gradient(130deg,#315b82,#19394f); }
+    .art-symbol { font-size: 31px; opacity: .9; }
+    .course-tag { background: rgba(5,20,31,.45); border: 1px solid rgba(255,255,255,.15); border-radius: 30px; padding: 5px 9px; color: #e5f6f4; font-size: 9px; }
+    .course-body { padding: 15px; }
+    .course-body h3 { margin: 0 0 7px; font-size: 14px; }
+    .course-body p { margin: 0; min-height: 34px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .course-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: #91a8b8; font-size: 10px; }
+    .course-meta b { color: var(--teal-soft); font-weight: 700; }
+    .mandatory-banner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 21px; border: 1px solid rgba(230,189,114,.25); border-radius: 14px; background: linear-gradient(100deg,rgba(111,83,42,.22),rgba(16,38,58,.9)); }
+    .mandatory-banner h3 { margin: 0 0 5px; font-size: 14px; }
+    .mandatory-banner p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .mandatory-banner .badge { flex: 0 0 auto; border-radius: 30px; background: rgba(230,189,114,.13); color: #f0d49e; padding: 7px 11px; font-size: 10px; }
+    .empty { display: none; padding: 25px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 13px; font-size: 12px; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; color: #6f8798; font-size: 10px; }
+    .toast { position: fixed; right: 22px; bottom: 22px; max-width: 340px; padding: 13px 16px; border-radius: 11px; background: #173d4a; border: 1px solid rgba(33,199,183,.4); color: #d9fffa; box-shadow: var(--shadow); font-size: 12px; display: none; z-index: 20; }
+    @media(max-width:1050px) { .app{grid-template-columns:215px minmax(0,1fr)} .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media(max-width:720px) { .app{display:block}.sidebar{position:static;padding:15px 16px;gap:13px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:4px}.sidebar nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav-label,.sidebar-bottom{display:none}.nav a{white-space:nowrap;padding:9px 11px}.nav-icon{display:none}main{padding:18px 15px 28px}.topbar{margin-bottom:17px}.profile-name,.profile-role{display:none}.hero-row{display:block}.hero .primary-btn{margin-top:19px}.section-head{align-items:start;flex-direction:column}.search-wrap{width:100%}.stats{grid-template-columns:1fr 1fr}.course-grid{grid-template-columns:1fr 1fr}footer{display:block;line-height:1.8} }
+    @media(max-width:470px) { .quick-actions{grid-template-columns:1fr 1fr;gap:8px}.quick-card{padding:11px;gap:8px}.quick-icon{flex-basis:31px;height:31px}.quick-card strong{font-size:10px}.quick-card small{font-size:9px}.course-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.mandatory-banner{align-items:flex-start;flex-direction:column} }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="TES Learning home">
+      <span class="brand-mark">TES</span>
+      <span class="brand-name">THE ENTITY SOLUTIONS<small>TES LEARNING</small></span>
+    </a>
+    <div>
+      <div class="nav-label">Learning workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#home"><span class="nav-icon">⌂</span>Learning Home</a>
+        <a href="#my-learning"><span class="nav-icon">▣</span>My Learning</a>
+        <a href="#catalogue"><span class="nav-icon">▤</span>Learning Catalogue</a>
+        <a href="#mandatory"><span class="nav-icon">✓</span>Mandatory Training</a>
+        <a href="#records"><span class="nav-icon">▧</span>Training Records</a>
+      </nav>
+    </div>
+    <div>
+      <div class="nav-label">Growth & development</div>
+      <nav class="nav">
+        <a href="#skills"><span class="nav-icon">◇</span>Skills Profile</a>
+        <a href="#feedback"><span class="nav-icon">◎</span>Feedback Requests</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">A learning culture for every team.<br><strong>Learn · Grow · Achieve</strong></div>
+  </aside>
+
+  <main id="home">
+    <div class="topbar">
+      <div class="crumb">TES Digital Hub <span> / </span> <b>Learning</b></div>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" aria-label="Notifications" onclick="notify('Notifications will appear here when the notification service is connected.')">♧</button>
+        <div class="profile"><span class="avatar">TL</span><span><span class="profile-name">TES Learner</span><span class="profile-role">Employee workspace</span></span></div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <div class="eyebrow">TES Learning · Your development space</div>
+          <h1>Learn something.<br>Build your potential.</h1>
+          <p>Welcome to your learning hub. Explore courses, complete assigned training, build your skills and keep your development journey moving forward.</p>
+        </div>
+        <button class="primary-btn" type="button" onclick="document.querySelector('#catalogue').scrollIntoView({behavior:'smooth'})">Explore learning <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="quick-actions" aria-label="Quick links">
+      <button class="quick-card" onclick="goTo('my-learning')"><span class="quick-icon">▣</span><span><strong>My assigned learning</strong><small>Courses and learning plans</small></span></button>
+      <button class="quick-card" onclick="goTo('mandatory')"><span class="quick-icon">✓</span><span><strong>Group mandatory training</strong><small>Required annual learning</small></span></button>
+      <button class="quick-card" onclick="goTo('catalogue')"><span class="quick-icon">⌕</span><span><strong>Learning catalogue</strong><small>Discover available courses</small></span></button>
+      <button class="quick-card" onclick="notify('External learning-provider integrations will be configured during the integration phase.')"><span class="quick-icon">↗</span><span><strong>External learning</strong><small>Connected learning providers</small></span></button>
+    </section>
+
+    <section class="stats" id="my-learning" aria-label="Learning summary">
+      <article class="stat"><div class="stat-label">Assigned to me</div><div class="stat-value">06 <small>courses</small></div><div class="stat-foot">Your current learning plan</div></article>
+      <article class="stat"><div class="stat-label">Completed learning</div><div class="stat-value">12 <small>courses</small></div><div class="stat-foot">Across your learning history</div></article>
+      <article class="stat"><div class="stat-label">Learning time</div><div class="stat-value">10.5 <small>hours</small></div><div class="stat-foot">Illustrative learner summary</div></article>
+    </section>
+
+    <div class="section-head" id="catalogue">
+      <div><h2>Explore learning</h2><p>Find learning that supports your role and career development.</p></div>
+      <label class="search-wrap"><span>⌕</span><input id="courseSearch" type="search" placeholder="Search courses and learning topics…" aria-label="Search learning catalogue"></label>
+    </div>
+
+    <div class="course-grid" id="courseGrid">
+      <article class="course-card" data-search="commercial thinking business strategy decisions power skills">
+        <div class="course-art"><span class="art-symbol">◈</span><span class="course-tag">Power Skills</span></div>
+        <div class="course-body"><h3>Commercial Thinking</h3><p>Understand business value, customers and the decisions that shape performance.</p><div class="course-meta"><span>Self-paced learning</span><b>Explore →</b></div></div>
+      </article>
+      <article class="course-card" data-search="communication collaboration presentation power skills">
+        <div class="course-art alt"><span class="art-symbol">◌</span><span class="course-tag">Power Skills</span></div>
+        <div class="course-body"><h3>Communication</h3><p>Strengthen everyday communication, listening and collaboration.</p><div class="course-meta"><span>Self-paced learning</span><b>Explore →</b></div></div>
+      </article>
+      <article class="course-card" data-search="consulting skills problem solving client power skills">
+        <div class="course-art blue"><span class="art-symbol">⌘</span><span class="course-tag">Power Skills</span></div>
+        <div class="course-body"><h3>Consulting Skills</h3><p>Develop structured problem-solving and practical client engagement skills.</p><div class="course-meta"><span>Learning pathway</span><b>Explore →</b></div></div>
+      </article>
+      <article class="course-card" data-search="creativity innovation design power skills">
+        <div class="course-art coral"><span class="art-symbol">✧</span><span class="course-tag">Power Skills</span></div>
+        <div class="course-body"><h3>Creativity & Innovation</h3><p>Explore ways to generate ideas, experiment and improve how work gets done.</p><div class="course-meta"><span>Self-paced learning</span><b>Explore →</b></div></div>
+      </article>
+      <article class="course-card" data-search="leadership coaching management people development">
+        <div class="course-art gold"><span class="art-symbol">♙</span><span class="course-tag">Leadership Academy</span></div>
+        <div class="course-body"><h3>Leadership Development</h3><p>Build the capabilities needed to lead teams and support employee growth.</p><div class="course-meta"><span>Development pathway</span><b>Explore →</b></div></div>
+      </article>
+      <article class="course-card" data-search="cybersecurity data analytics emerging technology sustainability critical skills">
+        <div class="course-art"><span class="art-symbol">⌬</span><span class="course-tag">Enterprise Critical Skills</span></div>
+        <div class="course-body"><h3>Data & Digital Skills</h3><p>Build confidence in data, digital technologies and responsible innovation.</p><div class="course-meta"><span>Learning collection</span><b>Explore →</b></div></div>
+      </article>
+    </div>
+    <div class="empty" id="noResults">No learning items match your search. Try another keyword.</div>
+
+    <div class="section-head" id="mandatory"><div><h2>Group mandatory training</h2><p>Organisation-wide learning requirements and annual compliance training.</p></div><button class="text-link" onclick="notify('The mandatory training programme will open here when its course catalogue is configured.')">View programme →</button></div>
+    <section class="mandatory-banner">
+      <div><h3>Stay up to date with required training</h3><p>View assigned compliance courses, due dates, completion requirements and learning resources in one place.</p></div>
+      <span class="badge">Annual learning programme</span>
+    </section>
+
+    <div class="section-head" id="records"><div><h2>Your learning record</h2><p>Keep track of completed courses, certificates and learning hours.</p></div><button class="text-link" onclick="notify('Training Records will include status filters, completion dates, certificates and course actions.')">Open training records →</button></div>
+    <div class="section-head" id="skills"><div><h2>Skills & development</h2><p>Build your skills profile and identify areas for further development.</p></div><button class="text-link" onclick="notify('Skills Profile will include skill ratings, proficiency levels and development targets.')">View skills →</button></div>
+    <div class="section-head" id="feedback"><div><h2>Feedback & growth</h2><p>Request feedback and use insights to guide your development.</p></div><button class="text-link" onclick="notify('Feedback Requests will support sending and receiving structured skills feedback.')">View feedback requests →</button></div>
+
+    <footer><span>© <span id="year"></span> The Entity Solutions (Pty) Ltd. All rights reserved.</span><span>TES Learning · Learn · Grow · Achieve</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  function goTo(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  let toastTimer;
+  function notify(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.style.display = 'none', 3600);
+  }
+  document.getElementById('courseSearch').addEventListener('input', function () {
+    const term = this.value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('.course-card').forEach(card => {
+      const match = !term || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(term);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('noResults').style.display = visible ? 'none' : 'block';
+  });
+  document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', function () {
+    document.querySelectorAll('.nav a').forEach(item => item.classList.remove('active'));
+    this.classList.add('active');
+  }));
+  document.querySelectorAll('.course-card').forEach(card => card.addEventListener('click', () => {
+    notify('Course catalogue and course launch will be connected to the TES Learning database in the next implementation stage.');
+  }));
+</script>
+</body>
+</html>
