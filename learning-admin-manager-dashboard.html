@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TES Learning | Manager Dashboard</title>
+<style>
+:root{--bg:#081522;--panel:#102235;--line:#244258;--text:#eaf3f8;--muted:#9bb0bf;--teal:#20c6bd;--teal2:#0f9e9a;--green:#63d6a0;--gold:#e9bd65;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}.shell{display:flex;min-height:100vh}.sidebar{width:235px;background:#07111c;border-right:1px solid var(--line);padding:25px 16px;flex-shrink:0}.brand{font-size:21px;font-weight:800;margin:0 10px 5px}.brand span{color:var(--teal)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:1.4px;margin:0 10px 30px;text-transform:uppercase}.navlabel{color:#6f8798;font-size:10px;letter-spacing:1.5px;margin:22px 10px 8px;text-transform:uppercase}.nav a{display:block;padding:10px 12px;color:#b8c9d5;text-decoration:none;border-radius:8px;margin:3px 0}.nav a.active,.nav a:hover{background:#123044;color:#fff}.nav a.active{border-left:3px solid var(--teal)}.main{flex:1;min-width:0;padding:28px 34px 50px;max-width:1500px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:25px}.crumb{color:var(--muted);font-size:12px}.user{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#164c5b;color:#8ff4e9;font-weight:700}h1{font-size:27px;margin:6px 0 5px}.intro{color:var(--muted);margin:0}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#142a3d;color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}.btn.primary{background:var(--teal2);border-color:var(--teal2);color:#041b20}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}.stat small{color:var(--teal);font-size:11px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}.card{padding:18px}.card h2,.card h3{font-size:15px;margin:0 0 14px}.muted{color:var(--muted)}.progressrow{display:grid;grid-template-columns:135px 1fr 42px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.bar{height:8px;background:#263d4e;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:var(--teal);border-radius:8px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #1c374b;font-size:12px}th{background:#0c1d2d;color:#8fa8b8;font-size:10px;text-transform:uppercase;letter-spacing:.7px}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700}.good{background:#123d38;color:#72e0b6}.risk{background:#45391e;color:#f2ce7a}.bad{background:#4a292d;color:#ffaaaa}.actionlist{display:grid;gap:10px}.actionitem{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #1d394d}.actionitem:last-child{border:0}.icon{width:29px;height:29px;border-radius:8px;background:#153a4a;color:#78e8df;display:grid;place-items:center;flex-shrink:0}.actionitem strong{font-size:12px}.actionitem small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick{display:block;padding:12px;background:#0c1d2d;border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none}.quick strong{display:block;font-size:12px}.quick small{color:var(--muted);font-size:10px}.quick:hover{border-color:var(--teal)}.select{background:#091a29;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:9px 11px}.notice{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.6}
+@media(max-width:1000px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.main{padding:22px}}@media(max-width:650px){.sidebar{display:none}.main{padding:18px 13px}.heading{display:block}.actions{margin-top:14px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.quicklinks{grid-template-columns:repeat(2,1fr)}.progressrow{grid-template-columns:105px 1fr 38px}}
+</style></head><body><div class="shell">
+<aside class="sidebar"><div class="brand">TES <span>Learning</span></div><div class="subbrand">Digital learning platform</div><nav class="nav">
+<div class="navlabel">Manager workspace</div><a class="active" href="manager-dashboard.html">Team dashboard</a><a href="manager-team-learning.html">Team learning</a><a href="manager-mandatory-training.html">Mandatory training</a><a href="manager-skills.html">Team skills</a><a href="manager-development.html">Development plans</a><a href="manager-feedback.html">Feedback</a>
+<div class="navlabel">My learning</div><a href="index.html">Learner dashboard</a><a href="my-learning.html">My learning</a><a href="training-records.html">My training records</a><a href="skills.html">My skills</a>
+</nav></aside>
+<main class="main">
+<div class="top"><div class="crumb">TES Learning / Manager workspace / Team dashboard</div><div class="user"><div class="avatar">MN</div><div><strong>Manager account</strong><div class="muted" style="font-size:11px">Operations · Team lead</div></div></div></div>
+<div class="heading"><div><h1>Team learning dashboard</h1><p class="intro">Monitor your team's learning progress, mandatory training, skills and development priorities.</p></div><div class="actions"><select class="select" id="teamFilter" onchange="filterTeam()"><option>All direct reports</option><option>Operations team</option><option>Project delivery team</option></select><button class="btn" onclick="exportTeam()">Export team summary</button></div></div>
+<section class="stats">
+<div class="stat"><span>Team members</span><strong>24</strong><small>Within your manager scope</small></div>
+<div class="stat"><span>Learning completion</span><strong>78%</strong><small>Across assigned learning</small></div>
+<div class="stat"><span>Mandatory compliance</span><strong>91%</strong><small><span class="badge good">On track</span></small></div>
+<div class="stat"><span>Overdue training</span><strong>3</strong><small><span class="badge risk">Action required</span></small></div>
+</section>
+<div class="grid">
+<section class="card"><h2>Team learning progress</h2>
+<div class="progressrow"><span>Assigned courses</span><div class="bar"><span style="width:78%"></span></div><strong>78%</strong></div>
+<div class="progressrow"><span>Learning paths</span><div class="bar"><span style="width:64%"></span></div><strong>64%</strong></div>
+<div class="progressrow"><span>Assessments passed</span><div class="bar"><span style="width:86%"></span></div><strong>86%</strong></div>
+<div class="progressrow"><span>Skills objectives</span><div class="bar"><span style="width:59%"></span></div><strong>59%</strong></div>
+<p class="notice">Progress indicators are illustrative. Production calculations will use learning records for employees within your authorised reporting scope.</p></section>
+<section class="card"><h2>Manager actions</h2><div class="actionlist">
+<div class="actionitem"><div class="icon">!</div><div><strong>3 team members have overdue mandatory training</strong><small>Review outstanding requirements and due dates.</small></div></div>
+<div class="actionitem"><div class="icon">◷</div><div><strong>5 deadlines approaching</strong><small>Training due within the next 14 days.</small></div></div>
+<div class="actionitem"><div class="icon">◇</div><div><strong>4 skills gaps identified</strong><small>Review development priorities with employees.</small></div></div>
+<div class="actionitem"><div class="icon">✓</div><div><strong>2 development plans need review</strong><small>Check progress against agreed objectives.</small></div></div>
+</div></section>
+</div>
+<section class="card" style="margin-top:16px"><h2>Team member overview</h2><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Role</th><th>Learning progress</th><th>Mandatory training</th><th>Skills review</th><th>Manager attention</th></tr></thead><tbody id="teamRows">
+<tr><td><strong>Lerato Mokoena</strong></td><td>Project Coordinator</td><td>92%</td><td><span class="badge good">Compliant</span></td><td>Up to date</td><td><span class="badge good">On track</span></td></tr>
+<tr><td><strong>Sipho Dlamini</strong></td><td>Operations Specialist</td><td>74%</td><td><span class="badge risk">Due soon</span></td><td>Review due</td><td><span class="badge risk">Follow up</span></td></tr>
+<tr><td><strong>Ayesha Khan</strong></td><td>Business Analyst</td><td>61%</td><td><span class="badge bad">Overdue</span></td><td>Gap identified</td><td><span class="badge bad">Action required</span></td></tr>
+<tr><td><strong>Michael Naidoo</strong></td><td>Technical Lead</td><td>85%</td><td><span class="badge good">Compliant</span></td><td>Up to date</td><td><span class="badge good">On track</span></td></tr>
+</tbody></table></div></section>
+<div class="grid">
+<section class="card"><h2>Quick manager workspace</h2><div class="quicklinks">
+<a class="quick" href="manager-team-learning.html"><strong>Team learning</strong><small>Assignments and progress</small></a>
+<a class="quick" href="manager-mandatory-training.html"><strong>Mandatory training</strong><small>Compliance follow-up</small></a>
+<a class="quick" href="manager-skills.html"><strong>Team skills</strong><small>Skills gaps and strengths</small></a>
+<a class="quick" href="manager-development.html"><strong>Development plans</strong><small>Goals and actions</small></a>
+<a class="quick" href="manager-feedback.html"><strong>Feedback</strong><small>Request and review feedback</small></a>
+<a class="quick" href="learning-admin-reports.html"><strong>Learning reports</strong><small>Authorised team insights</small></a>
+</div></section>
+<section class="card"><h2>Manager guidance</h2><p class="muted" style="font-size:12px;line-height:1.7">Use the team dashboard to identify learning priorities and support employee development. Discuss overdue training with the relevant employee, agree realistic completion dates and review skills development during regular check-ins.</p><p class="muted" style="font-size:12px;line-height:1.7">Managers should only see employees and learning information within their assigned organisational scope. Sensitive feedback and personal information must remain subject to role-based access rules.</p></section>
+</div>
+<div class="notice">Prototype only: sample employee names and statistics are fictional. Team scoping, manager authentication, permissions and live data must be implemented and tested before deployment.</div>
+</main></div>
+<script>
+const teamData=[
+{name:'Lerato Mokoena',role:'Project Coordinator',team:'Project delivery team',progress:92,mandatory:'Compliant',skills:'Up to date',attention:'On track'},
+{name:'Sipho Dlamini',role:'Operations Specialist',team:'Operations team',progress:74,mandatory:'Due soon',skills:'Review due',attention:'Follow up'},
+{name:'Ayesha Khan',role:'Business Analyst',team:'Project delivery team',progress:61,mandatory:'Overdue',skills:'Gap identified',attention:'Action required'},
+{name:'Michael Naidoo',role:'Technical Lead',team:'Operations team',progress:85,mandatory:'Compliant',skills:'Up to date',attention:'On track'}
+];
+function badge(v){let c=v==='Compliant'||v==='On track'?'good':v==='Overdue'||v==='Action required'?'bad':'risk';return `<span class="badge ${c}">${v}</span>`}
+function filterTeam(){let t=document.getElementById('teamFilter').value;let list=teamData.filter(x=>t==='All direct reports'||x.team===t);document.getElementById('teamRows').innerHTML=list.map(x=>`<tr><td><strong>${x.name}</strong></td><td>${x.role}</td><td>${x.progress}%</td><td>${badge(x.mandatory)}</td><td>${x.skills}</td><td>${badge(x.attention)}</td></tr>`).join('')||'<tr><td colspan="6">No sample employees in this team.</td></tr>'}
+function exportTeam(){let rows=[['Employee','Role','Team','Learning progress','Mandatory training','Skills review','Manager attention'],...teamData.map(x=>[x.name,x.role,x.team,x.progress+'%',x.mandatory,x.skills,x.attention])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='TES_Learning_Manager_Team_Summary.csv';a.click();URL.revokeObjectURL(a.href)}
+</script></body></html>
