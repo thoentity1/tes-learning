@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Manager Skills Overview</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}main{max-width:1400px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.panel{margin-top:16px}.panel h2{font-size:17px;margin:0 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:930px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1b3549}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.critical{background:#492b32;color:#ff9a9a}.watch{background:#493c25;color:#ffd18a}.healthy{background:#173d35;color:#70dfad}.bar{height:7px;background:#20384b;border-radius:8px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--teal)}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:#0a1a29;border:1px solid var(--line);border-radius:10px;padding:14px}.tile strong{display:block;font-size:17px;margin:3px 0}.note{font-size:12px;color:var(--muted);margin-top:12px}.empty{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:850px){header{padding:15px 16px}main{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Skills & Competencies</div>
+<h1>Team Skills & Competencies</h1>
+<p class="intro">Review team capability, proficiency levels, critical skill gaps and development priorities.</p>
+<section class="cards">
+<div class="card"><div class="label">Employees profiled</div><div class="value">12</div><div class="muted">Illustrative team records</div></div>
+<div class="card"><div class="label">Skills assessed</div><div class="value teal">48</div><div class="muted">Across selected skill groups</div></div>
+<div class="card"><div class="label">Priority skill gaps</div><div class="value red" id="gapCount">7</div><div class="muted">Below target proficiency</div></div>
+<div class="card"><div class="label">Development plans active</div><div class="value green">9</div><div class="muted">With planned development actions</div></div>
+</section>
+<section class="panel"><h2>Capability snapshot</h2><div class="tiles">
+<div class="tile"><div class="label">Digital & technology</div><strong>Developing</strong><div class="muted">Opportunity to strengthen data and digital capability</div></div>
+<div class="tile"><div class="label">Leadership & people</div><strong>Proficient</strong><div class="muted">Focus on coaching and team leadership depth</div></div>
+<div class="tile"><div class="label">Risk & compliance</div><strong>Proficient</strong><div class="muted">Maintain mandatory knowledge and practical application</div></div>
+</div></section>
+<section class="panel">
+<h2>Employee skill profile</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search employee or skill…" oninput="render()">
+<select id="team" onchange="render()"><option value="">All teams</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select>
+<select id="skill" onchange="render()"><option value="">All skills</option><option>Data Analysis</option><option>Project Management</option><option>Communication</option><option>Leadership</option><option>Risk Management</option><option>Digital Literacy</option></select>
+<select id="gap" onchange="render()"><option value="">All gap levels</option><option>Priority gap</option><option>Development gap</option><option>On target</option></select>
+<button onclick="resetFilters()">Clear filters</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Team</th><th>Skill</th><th>Current level</th><th>Target level</th><th>Gap assessment</th><th>Development priority</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note">Proficiency scale: Basic · Developing · Proficient · Advanced · Expert. Gap labels are illustrative and should be calibrated to the organisation's competency framework.</div>
+</section>
+<section class="panel"><h2>Proficiency scale</h2><div class="tiles">
+<div class="tile"><strong>1 · Basic</strong><span class="muted">Understands fundamental concepts; requires guidance.</span></div>
+<div class="tile"><strong>2 · Developing</strong><span class="muted">Applies skills with support and is building consistency.</span></div>
+<div class="tile"><strong>3 · Proficient</strong><span class="muted">Works independently to the expected standard.</span></div>
+<div class="tile"><strong>4 · Advanced</strong><span class="muted">Handles complex work and supports others.</span></div>
+<div class="tile"><strong>5 · Expert</strong><span class="muted">Recognised specialist who sets practice and coaches others.</span></div>
+</div></section>
+<div class="note">TES Learning · Manager view · Prototype only. Employee skill data, manager permissions and development-plan workflows are not connected to Supabase.</div>
+</main>
+<script>
+const skills=[
+["Amira Patel","Finance","Data Analysis",2,4,"Priority gap","High"],
+["Amira Patel","Finance","Communication",3,3,"On target","Low"],
+["Thabo Mokoena","Operations","Project Management",2,3,"Development gap","Medium"],
+["Thabo Mokoena","Operations","Risk Management",2,4,"Priority gap","High"],
+["Lerato Nkosi","Technology","Digital Literacy",4,4,"On target","Low"],
+["Lerato Nkosi","Technology","Data Analysis",3,4,"Development gap","Medium"],
+["David Smith","People","Leadership",3,4,"Development gap","Medium"],
+["David Smith","People","Communication",4,4,"On target","Low"],
+["Nomsa Dlamini","Operations","Risk Management",1,3,"Priority gap","High"],
+["Nomsa Dlamini","Operations","Communication",2,3,"Development gap","Medium"],
+["Pieter van der Merwe","Finance","Data Analysis",3,3,"On target","Low"],
+["Pieter van der Merwe","Finance","Digital Literacy",2,4,"Priority gap","High"],
+["Zanele Khumalo","Technology","Project Management",3,3,"On target","Low"],
+["Zanele Khumalo","Technology","Communication",2,3,"Development gap","Medium"],
+["Michael Brown","People","Leadership",2,4,"Priority gap","High"],
+["Michael Brown","People","Communication",4,4,"On target","Low"],
+["Sipho Ndlovu","Operations","Project Management",2,3,"Development gap","Medium"],
+["Sipho Ndlovu","Operations","Risk Management",3,3,"On target","Low"],
+["Fatima Khan","Finance","Communication",4,4,"On target","Low"],
+["Fatima Khan","Finance","Data Analysis",2,3,"Development gap","Medium"],
+["Kagiso Molefe","Technology","Digital Literacy",2,4,"Priority gap","High"],
+["Kagiso Molefe","Technology","Project Management",3,4,"Development gap","Medium"],
+["Grace Williams","People","Leadership",4,4,"On target","Low"],
+["Grace Williams","People","Communication",3,3,"On target","Low"]
+];
+function level(n){return ["","Basic","Developing","Proficient","Advanced","Expert"][n]}
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("skill").value,g=document.getElementById("gap").value;
+const rows=skills.filter(r=>(!q||(r[0]+" "+r[2]).toLowerCase().includes(q))&&(!t||r[1]===t)&&(!s||r[2]===s)&&(!g||r[5]===g));
+document.getElementById("rows").innerHTML=rows.length?rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${level(r[3])}</td><td>${level(r[4])}</td><td><span class="badge ${r[5]==="Priority gap"?"critical":r[5]==="Development gap"?"watch":"healthy"}">${r[5]}</span></td><td>${r[6]}</td><td><div class="actions"><button onclick="viewProfile('${r[0]}','${r[2]}','${level(r[3])}','${level(r[4])}')">View profile</button><button onclick="development('${r[0]}','${r[2]}')">Development action</button></div></td></tr>`).join(""):'<tr><td colspan="8" class="empty">No skill records match your filters.</td></tr>';
+}
+function viewProfile(name,skill,current,target){alert(`Skill profile\\n\\nEmployee: ${name}\\nSkill: ${skill}\\nCurrent proficiency: ${current}\\nTarget proficiency: ${target}\\n\\nFull employee skill profile will be available when connected to TES Learning data.`)}
+function development(name,skill){alert(`Development planning\\n\\nEmployee: ${name}\\nSkill focus: ${skill}\\n\\nA manager can agree a development action with the employee. The development-plan workflow is not yet connected.`)}
+function resetFilters(){["search","team","skill","gap"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("skill").value,g=document.getElementById("gap").value;const rows=skills.filter(r=>(!q||(r[0]+" "+r[2]).toLowerCase().includes(q))&&(!t||r[1]===t)&&(!s||r[2]===s)&&(!g||r[5]===g));const csv=[["Employee","Team","Skill","Current level","Target level","Gap assessment","Priority"],...rows.map(r=>[r[0],r[1],r[2],level(r[3]),level(r[4]),r[5],r[6]])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="TES_Learning_Manager_Skills.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
