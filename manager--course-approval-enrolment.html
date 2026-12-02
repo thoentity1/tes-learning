@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Course Approval & Enrolment</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select,textarea{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}button.approve{border-color:#286b50;color:#83e0ae}button.decline{border-color:#74404a;color:#ffaaaa}
+main{max-width:1400px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.panel{margin-top:16px}.panel h2{font-size:17px;margin:0 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1000px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1b3549;vertical-align:middle}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.b-pending{background:#493c25;color:#ffd18a}.b-approved{background:#173d35;color:#70dfad}.b-declined{background:#492b32;color:#ff9a9a}.b-enrolled{background:#153c4a;color:#72dce0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.empty{text-align:center;padding:24px;color:var(--muted)}.note{font-size:12px;color:var(--muted);margin-top:12px}.detail{display:none;margin-top:14px}.detail.show{display:block}.detailbox{background:#091a29;border:1px solid var(--line);border-radius:9px;padding:15px;white-space:pre-wrap}.decision{margin-top:12px}.decision textarea{width:100%;min-height:70px;background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}
+@media(max-width:850px){header{padding:15px 16px}main{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Course Approval & Enrolment</div>
+<h1>Course Approval & Enrolment</h1>
+<p class="intro">Review employee requests for learning opportunities and record manager approval decisions.</p>
+<section class="cards">
+<div class="card"><div class="label">Total requests</div><div class="value teal" id="total">8</div><div class="muted">Sample enrolment requests</div></div>
+<div class="card"><div class="label">Awaiting decision</div><div class="value amber" id="pending">4</div><div class="muted">Require manager review</div></div>
+<div class="card"><div class="label">Approved</div><div class="value green" id="approved">3</div><div class="muted">Approved for enrolment</div></div>
+<div class="card"><div class="label">Declined</div><div class="value red" id="declined">1</div><div class="muted">Not approved</div></div>
+</section>
+<section class="panel">
+<h2>Enrolment requests</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search employee or course…" oninput="render()">
+<select id="team" onchange="render()"><option value="">All teams</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select>
+<select id="status" onchange="render()"><option value="">All decisions</option><option>Pending</option><option>Approved</option><option>Declined</option><option>Enrolled</option></select>
+<select id="category" onchange="render()"><option value="">All learning categories</option><option>Professional Development</option><option>Technical Skills</option><option>Leadership</option><option>Compliance & Safety</option></select>
+<button onclick="resetFilters()">Clear filters</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Team</th><th>Course</th><th>Category</th><th>Requested</th><th>Cost estimate</th><th>Decision</th><th>Manager action</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel detail" id="detail">
+<div class="actions" style="justify-content:space-between;align-items:center"><h2>Request details</h2><button onclick="closeDetail()">Close</button></div>
+<div class="detailbox" id="detailText"></div>
+<div class="decision"><label class="muted" for="decisionNote">Manager decision note (optional)</label><textarea id="decisionNote" placeholder="Record the reason, conditions or follow-up action."></textarea><div class="actions" style="margin-top:9px"><button class="approve" onclick="decide('Approved')">Approve request</button><button class="decline" onclick="decide('Declined')">Decline request</button><button onclick="decide('Enrolled')">Mark as enrolled</button></div></div>
+</section>
+<div class="note">Prototype only: decisions are held in the current page session. Production approval rules, budget authorisation, enrolment capacity checks, Supabase persistence and role-based access are not connected. An approval decision does not itself enrol a learner in a course.</div>
+</main>
+<script>
+let requests=[
+{id:1,employee:"Amira Patel",team:"Finance",course:"Power BI Fundamentals",category:"Technical Skills",requested:"2026-11-26",cost:"R 1,200",status:"Pending",reason:"Would like to improve reporting and dashboard skills.",note:""},
+{id:2,employee:"Thabo Mokoena",team:"Operations",course:"Project Management Fundamentals",category:"Professional Development",requested:"2026-11-24",cost:"R 950",status:"Approved",reason:"Relevant to current project coordination responsibilities.",note:"Approved for the next available cohort."},
+{id:3,employee:"Lerato Nkosi",team:"Technology",course:"Cloud Security Practitioner",category:"Technical Skills",requested:"2026-11-22",cost:"R 3,800",status:"Pending",reason:"Supports technical development objectives.",note:""},
+{id:4,employee:"David Smith",team:"People",course:"Leadership Foundations",category:"Leadership",requested:"2026-11-19",cost:"R 1,500",status:"Enrolled",reason:"Development plan action for leadership capability.",note:"Approved and enrolment confirmed."},
+{id:5,employee:"Nomsa Dlamini",team:"Operations",course:"Workplace Health & Safety",category:"Compliance & Safety",requested:"2026-11-18",cost:"R 0",status:"Approved",reason:"Role-related safety refresher.",note:"Approved as required role training."},
+{id:6,employee:"Pieter van der Merwe",team:"Finance",course:"Advanced Financial Modelling",category:"Professional Development",requested:"2026-11-15",cost:"R 2,400",status:"Declined",reason:"Requested external programme.",note:"Deferred pending next budget cycle."},
+{id:7,employee:"Zanele Khumalo",team:"Technology",course:"Agile Delivery Practices",category:"Professional Development",requested:"2026-11-27",cost:"R 1,100",status:"Pending",reason:"Supports delivery planning and team collaboration.",note:""},
+{id:8,employee:"Michael Brown",team:"People",course:"Coaching Skills for Managers",category:"Leadership",requested:"2026-11-28",cost:"R 1,750",status:"Pending",reason:"Would strengthen employee coaching and feedback.",note:""}
+];
+let selectedId=null;
+function badge(s){return s==="Approved"?"b-approved":s==="Declined"?"b-declined":s==="Enrolled"?"b-enrolled":"b-pending"}
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("status").value,c=document.getElementById("category").value;
+const rows=requests.filter(r=>(!q||(r.employee+" "+r.course).toLowerCase().includes(q))&&(!t||r.team===t)&&(!s||r.status===s)&&(!c||r.category===c));
+document.getElementById("rows").innerHTML=rows.length?rows.map(r=>`<tr><td><strong>${r.employee}</strong></td><td>${r.team}</td><td>${r.course}</td><td>${r.category}</td><td>${r.requested}</td><td>${r.cost}</td><td><span class="badge ${badge(r.status)}">${r.status}</span></td><td><button onclick="viewRequest(${r.id})">Review</button></td></tr>`).join(""):'<tr><td colspan="8" class="empty">No enrolment requests match your filters.</td></tr>';
+document.getElementById("total").textContent=requests.length;
+document.getElementById("pending").textContent=requests.filter(r=>r.status==="Pending").length;
+document.getElementById("approved").textContent=requests.filter(r=>r.status==="Approved"||r.status==="Enrolled").length;
+document.getElementById("declined").textContent=requests.filter(r=>r.status==="Declined").length;
+}
+function viewRequest(id){selectedId=id;const r=requests.find(x=>x.id===id);document.getElementById("detailText").textContent=`Employee: ${r.employee}\nTeam: ${r.team}\nCourse: ${r.course}\nCategory: ${r.category}\nRequested: ${r.requested}\nEstimated cost: ${r.cost}\nCurrent decision: ${r.status}\n\nEmployee motivation:\n${r.reason}\n\nExisting manager note:\n${r.note||"None"}`;document.getElementById("decisionNote").value="";document.getElementById("detail").classList.add("show");document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+function decide(status){if(selectedId===null)return;const r=requests.find(x=>x.id===selectedId);if(r.status==="Declined"||r.status==="Enrolled"){if(!confirm("This request already has a final/advanced status. Change it?"))return}r.status=status;const note=document.getElementById("decisionNote").value.trim();if(note)r.note=note;render();viewRequest(selectedId);alert(`Request status updated to ${status} in this prototype only.`)}
+function closeDetail(){document.getElementById("detail").classList.remove("show");selectedId=null}
+function resetFilters(){["search","team","status","category"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("status").value,c=document.getElementById("category").value;const rows=requests.filter(r=>(!q||(r.employee+" "+r.course).toLowerCase().includes(q))&&(!t||r.team===t)&&(!s||r.status===s)&&(!c||r.category===c));const csv=[["Employee","Team","Course","Category","Requested","Cost estimate","Decision","Employee motivation","Manager note"],...rows.map(r=>[r.employee,r.team,r.course,r.category,r.requested,r.cost,r.status,r.reason,r.note])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="TES_Learning_Course_Approval_Requests.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
