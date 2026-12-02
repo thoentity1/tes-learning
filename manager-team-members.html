@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Manager Team Members</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}
+main{max-width:1350px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:27px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.panel{margin-top:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:850px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #1b3549}tr:last-child td{border:0}.person{font-weight:700}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.b-good{background:#173d35;color:#70dfad}.b-action{background:#493c25;color:#ffd18a}.b-review{background:#153c4a;color:#72dce0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.empty{text-align:center;padding:24px;color:var(--muted)}.profile{display:none;margin-top:16px}.profile.show{display:block}.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:#0a1a29;border:1px solid var(--line);border-radius:9px;padding:13px}.mini strong{display:block;font-size:18px;margin-top:4px}.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){header{padding:15px 16px}main{padding:20px 15px}.cards,.profile-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Team Members</div>
+<h1>My Team Members</h1>
+<p class="intro">View team member information and access each employee's learning and development overview.</p>
+<section class="cards">
+<div class="card"><div class="label">Team members</div><div class="value teal">12</div><div class="muted">Illustrative team roster</div></div>
+<div class="card"><div class="label">Learning on track</div><div class="value green">7</div><div class="muted">No current overdue mandatory items</div></div>
+<div class="card"><div class="label">Manager follow-up</div><div class="value amber">5</div><div class="muted">Learning or development action required</div></div>
+</section>
+<section class="panel">
+<h2>Team directory</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search by employee, role or team…" oninput="render()">
+<select id="team" onchange="render()"><option value="">All teams</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select>
+<select id="state" onchange="render()"><option value="">All learning positions</option><option>On track</option><option>Follow-up required</option><option>Development review</option></select>
+<button onclick="resetFilters()">Clear filters</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Role</th><th>Team</th><th>Assigned learning</th><th>Completed</th><th>Mandatory status</th><th>Manager view</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note">All names and employee details are fictional sample records for the prototype.</div>
+</section>
+<section class="panel profile" id="profile">
+<div class="actions" style="justify-content:space-between;align-items:center"><h2 id="profileTitle">Employee overview</h2><button onclick="closeProfile()">Close profile</button></div>
+<div class="profile-grid">
+<div class="mini"><div class="label">Role and team</div><strong id="profileRole">—</strong><span class="muted" id="profileTeam"></span></div>
+<div class="mini"><div class="label">Learning completion</div><strong id="profileCompletion">—</strong><span class="muted">Assigned learning completed</span></div>
+<div class="mini"><div class="label">Mandatory training</div><strong id="profileMandatory">—</strong><span class="muted">Current sample compliance status</span></div>
+</div>
+<p class="muted" id="profileSummary" style="margin-top:14px"></p>
+<div class="actions">
+<button onclick="location.href='manager-team-learning.html'">Team learning</button>
+<button onclick="location.href='manager-mandatory-training.html'">Mandatory training</button>
+<button onclick="location.href='manager-skills.html'">Skills overview</button>
+<button onclick="location.href='manager-development-plans.html'">Development plans</button>
+<button onclick="location.href='manager-feedback-reviews.html'">Feedback & reviews</button>
+</div>
+</section>
+<div class="note">TES Learning · Manager view · Prototype only. Live employee records, reporting lines, manager access permissions and Supabase integration are not connected.</div>
+</main>
+<script>
+const people=[
+{name:"Amira Patel",role:"Financial Analyst",team:"Finance",assigned:4,completed:2,mandatory:"Follow-up required",state:"Follow-up required",summary:"Two assigned learning items remain incomplete. Review the overdue Code of Conduct requirement and the current data analysis development objective."},
+{name:"Thabo Mokoena",role:"Operations Coordinator",team:"Operations",assigned:3,completed:2,mandatory:"On track",state:"On track",summary:"Core mandatory learning is complete. Continue monitoring the project management development activity."},
+{name:"Lerato Nkosi",role:"Software Engineer",team:"Technology",assigned:4,completed:1,mandatory:"Follow-up required",state:"Follow-up required",summary:"Data Privacy Awareness is overdue in this sample. A communication and problem-solving development focus is recorded."},
+{name:"David Smith",role:"HR Business Partner",team:"People",assigned:3,completed:3,mandatory:"On track",state:"Development review",summary:"Mandatory learning is complete. Leadership development feedback is available for manager review."},
+{name:"Nomsa Dlamini",role:"Site Supervisor",team:"Operations",assigned:4,completed:1,mandatory:"Follow-up required",state:"Follow-up required",summary:"Workplace Health & Safety requires follow-up. Risk management is also identified as a priority skill gap."},
+{name:"Pieter van der Merwe",role:"Finance Manager",team:"Finance",assigned:3,completed:3,mandatory:"On track",state:"Development review",summary:"Mandatory learning is complete. Digital literacy development objective has been marked complete in the sample data."},
+{name:"Zanele Khumalo",role:"Systems Analyst",team:"Technology",assigned:3,completed:2,mandatory:"On track",state:"On track",summary:"Current mandatory requirements are on track. Project management development objective remains active."},
+{name:"Michael Brown",role:"People Operations Lead",team:"People",assigned:3,completed:2,mandatory:"On track",state:"Development review",summary:"Mandatory learning is on track. Leadership development and feedback review are active."},
+{name:"Sipho Ndlovu",role:"Field Operations Officer",team:"Operations",assigned:3,completed:1,mandatory:"Follow-up required",state:"Follow-up required",summary:"Workplace Health & Safety is overdue in the sample data. Follow up on completion and review project coordination skills."},
+{name:"Fatima Khan",role:"Accountant",team:"Finance",assigned:3,completed:2,mandatory:"On track",state:"On track",summary:"Mandatory learning is complete. Continue monitoring the communication and data analysis development objectives."},
+{name:"Kagiso Molefe",role:"IT Support Specialist",team:"Technology",assigned:3,completed:1,mandatory:"Follow-up required",state:"Follow-up required",summary:"Information Security Essentials is overdue in the sample data. Digital literacy is listed as a priority skill gap."},
+{name:"Grace Williams",role:"Learning Coordinator",team:"People",assigned:2,completed:2,mandatory:"On track",state:"On track",summary:"Assigned mandatory learning is complete. Leadership and communication skills are at or near target in the sample profile."}
+];
+function render(){const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("state").value;const rows=people.filter(p=>(!q||(p.name+" "+p.role+" "+p.team).toLowerCase().includes(q))&&(!t||p.team===t)&&(!s||p.state===s));document.getElementById("rows").innerHTML=rows.length?rows.map(p=>`<tr><td class="person">${p.name}</td><td>${p.role}</td><td>${p.team}</td><td>${p.assigned}</td><td>${p.completed}</td><td><span class="badge ${p.mandatory==="On track"?"b-good":"b-action"}">${p.mandatory}</span></td><td><button onclick="showProfile('${p.name}')">View employee</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty">No team members match your filters.</td></tr>'}
+function showProfile(name){const p=people.find(x=>x.name===name);document.getElementById("profileTitle").textContent=p.name+" — Employee Overview";document.getElementById("profileRole").textContent=p.role;document.getElementById("profileTeam").textContent=p.team;document.getElementById("profileCompletion").textContent=Math.round(p.completed/p.assigned*100)+"%";document.getElementById("profileMandatory").textContent=p.mandatory;document.getElementById("profileSummary").textContent=p.summary;document.getElementById("profile").classList.add("show");document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeProfile(){document.getElementById("profile").classList.remove("show")}
+function resetFilters(){["search","team","state"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("state").value;const rows=people.filter(p=>(!q||(p.name+" "+p.role+" "+p.team).toLowerCase().includes(q))&&(!t||p.team===t)&&(!s||p.state===s));const csv=[["Employee","Role","Team","Assigned learning","Completed","Mandatory status"],...rows.map(p=>[p.name,p.role,p.team,p.assigned,p.completed,p.mandatory])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="TES_Learning_Manager_Team_Members.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
