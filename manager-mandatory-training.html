@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TES Learning | Team Learning</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--teal2:#109b9a;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--line);background:#091827;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--teal)}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+button,select,input{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:8px;cursor:pointer}button.primary{background:var(--teal2);border-color:var(--teal2);color:#04191b;font-weight:700}button:hover{filter:brightness(1.12)}
+main{max-width:1440px;margin:auto;padding:26px 28px 48px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}
+h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}
+.metric{font-size:27px;font-weight:800;margin-top:5px}.label{color:var(--muted);font-size:12px}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}
+.progress{height:7px;border-radius:8px;background:#20384b;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:var(--teal);border-radius:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.toolbar input,.toolbar select{background:#091a29;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px;min-width:150px}.toolbar input{flex:1;min-width:210px}
+.panel h2{font-size:17px;margin:0 0 13px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:920px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #1b3549;vertical-align:middle}tr:last-child td{border-bottom:0}.person{font-weight:700}.small{font-size:12px;color:var(--muted)}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}.b-done{background:#173d35;color:#70dfad}.b-progress{background:#153c4a;color:#72dce0}.b-overdue{background:#492b32;color:#ff9a9a}.b-not{background:#3b3540;color:#d3c3dc}.b-soon{background:#493c25;color:#ffd18a}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:6px 9px;font-size:12px}.empty{text-align:center;padding:28px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:850px){header{padding:15px 17px}main{padding:20px 16px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">TES <span>LEARNING</span></div><div class="sub">Manager workspace</div></div>
+ <div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div>
+</header>
+<main>
+ <div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Team Learning</div>
+ <h1>Team Learning</h1>
+ <p class="intro">Track assigned learning, completion progress and due dates across your team.</p>
+
+ <section class="grid">
+  <div class="card"><div class="label">Assigned learning items</div><div class="metric" id="total">24</div><div class="small">Across current team members</div></div>
+  <div class="card"><div class="label">Completed</div><div class="metric green" id="completed">9</div><div class="small">Successfully completed</div></div>
+  <div class="card"><div class="label">In progress</div><div class="metric teal" id="inprogress">8</div><div class="small">Learners have started</div></div>
+  <div class="card"><div class="label">Overdue</div><div class="metric red" id="overdue">4</div><div class="small">Past due date and incomplete</div></div>
+ </section>
+
+ <section class="panel">
+  <h2>Team learning activity <span class="small" id="count"></span></h2>
+  <div class="toolbar">
+   <input id="search" type="search" placeholder="Search employee or course…" oninput="render()">
+   <select id="team" onchange="render()"><option value="">All teams</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select>
+   <select id="status" onchange="render()"><option value="">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option><option>Overdue</option></select>
+   <select id="course" onchange="render()"><option value="">All courses</option><option>Information Security Essentials</option><option>Code of Conduct</option><option>Project Management Fundamentals</option><option>Workplace Health & Safety</option><option>Data Privacy Awareness</option><option>Leadership Foundations</option></select>
+   <button onclick="clearFilters()">Clear filters</button>
+  </div>
+  <div class="table-wrap">
+   <table><thead><tr><th>Employee</th><th>Team</th><th>Learning activity</th><th>Assigned</th><th>Due date</th><th>Progress</th><th>Status</th><th>Manager action</th></tr></thead>
+   <tbody id="rows"></tbody></table>
+  </div>
+  <footer>Sample demonstration records only. Completion and status values are illustrative.</footer>
+ </section>
+ <footer>TES Learning · Manager view · Prototype only — authentication, team scoping and live data persistence are not connected.</footer>
+</main>
+<script>
+const records=[
+{employee:"Amira Patel",team:"Finance",course:"Information Security Essentials",assigned:"2026-11-03",due:"2026-12-05",progress:65,status:"In progress"},
+{employee:"Amira Patel",team:"Finance",course:"Code of Conduct",assigned:"2026-10-20",due:"2026-11-28",progress:0,status:"Overdue"},
+{employee:"Thabo Mokoena",team:"Operations",course:"Workplace Health & Safety",assigned:"2026-10-15",due:"2026-11-25",progress:100,status:"Completed"},
+{employee:"Thabo Mokoena",team:"Operations",course:"Information Security Essentials",assigned:"2026-11-10",due:"2026-12-12",progress:30,status:"In progress"},
+{employee:"Lerato Nkosi",team:"Technology",course:"Data Privacy Awareness",assigned:"2026-11-01",due:"2026-11-30",progress:45,status:"Overdue"},
+{employee:"Lerato Nkosi",team:"Technology",course:"Project Management Fundamentals",assigned:"2026-11-15",due:"2026-12-20",progress:15,status:"In progress"},
+{employee:"David Smith",team:"People",course:"Leadership Foundations",assigned:"2026-10-01",due:"2026-11-15",progress:100,status:"Completed"},
+{employee:"David Smith",team:"People",course:"Code of Conduct",assigned:"2026-11-18",due:"2026-12-10",progress:0,status:"Not started"},
+{employee:"Nomsa Dlamini",team:"Operations",course:"Information Security Essentials",assigned:"2026-11-05",due:"2026-11-27",progress:20,status:"Overdue"},
+{employee:"Nomsa Dlamini",team:"Operations",course:"Workplace Health & Safety",assigned:"2026-11-20",due:"2026-12-15",progress:0,status:"Not started"},
+{employee:"Pieter van der Merwe",team:"Finance",course:"Data Privacy Awareness",assigned:"2026-10-22",due:"2026-11-29",progress:100,status:"Completed"},
+{employee:"Pieter van der Merwe",team:"Finance",course:"Information Security Essentials",assigned:"2026-11-25",due:"2026-12-18",progress:10,status:"In progress"},
+{employee:"Zanele Khumalo",team:"Technology",course:"Code of Conduct",assigned:"2026-11-02",due:"2026-11-30",progress:100,status:"Completed"},
+{employee:"Zanele Khumalo",team:"Technology",course:"Project Management Fundamentals",assigned:"2026-11-22",due:"2026-12-22",progress:0,status:"Not started"},
+{employee:"Michael Brown",team:"People",course:"Leadership Foundations",assigned:"2026-11-04",due:"2026-12-08",progress:50,status:"In progress"},
+{employee:"Michael Brown",team:"People",course:"Information Security Essentials",assigned:"2026-11-12",due:"2026-12-12",progress:100,status:"Completed"},
+{employee:"Sipho Ndlovu",team:"Operations",course:"Workplace Health & Safety",assigned:"2026-11-06",due:"2026-12-01",progress:75,status:"In progress"},
+{employee:"Sipho Ndlovu",team:"Operations",course:"Code of Conduct",assigned:"2026-11-21",due:"2026-12-14",progress:0,status:"Not started"},
+{employee:"Fatima Khan",team:"Finance",course:"Data Privacy Awareness",assigned:"2026-10-10",due:"2026-11-20",progress:100,status:"Completed"},
+{employee:"Fatima Khan",team:"Finance",course:"Leadership Foundations",assigned:"2026-11-19",due:"2026-12-19",progress:25,status:"In progress"},
+{employee:"Kagiso Molefe",team:"Technology",course:"Information Security Essentials",assigned:"2026-11-08",due:"2026-11-26",progress:35,status:"Overdue"},
+{employee:"Kagiso Molefe",team:"Technology",course:"Data Privacy Awareness",assigned:"2026-11-26",due:"2026-12-21",progress:0,status:"Not started"},
+{employee:"Grace Williams",team:"People",course:"Code of Conduct",assigned:"2026-10-18",due:"2026-11-27",progress:100,status:"Completed"},
+{employee:"Grace Williams",team:"People",course:"Leadership Foundations",assigned:"2026-11-23",due:"2026-12-20",progress:40,status:"In progress"}
+];
+function badge(s){return s==="Completed"?"b-done":s==="In progress"?"b-progress":s==="Overdue"?"b-overdue":"b-not"}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),t=document.getElementById('team').value,s=document.getElementById('status').value,c=document.getElementById('course').value;
+ const filtered=records.filter(r=>(!q||(r.employee+" "+r.course).toLowerCase().includes(q))&&(!t||r.team===t)&&(!s||r.status===s)&&(!c||r.course===c));
+ document.getElementById('count').textContent=`(${filtered.length} shown)`;
+ document.getElementById('rows').innerHTML=filtered.length?filtered.map((r)=>`<tr><td><div class="person">${r.employee}</div><div class="small">Employee</div></td><td>${r.team}</td><td>${r.course}</td><td>${r.assigned}</td><td>${r.due}</td><td><strong>${r.progress}%</strong><div class="progress"><span style="width:${r.progress}%"></span></div></td><td><span class="badge ${badge(r.status)}">${r.status}</span></td><td><div class="actions"><button onclick="viewRecord('${r.employee}','${r.course}',${r.progress},'${r.status}')">View</button><button onclick="prepareReminder('${r.employee}')">Prepare WhatsApp reminder</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">No learning records match these filters.</td></tr>';
+}
+function viewRecord(employee,course,progress,status){alert(`Learning detail\\n\\nEmployee: ${employee}\\nCourse: ${course}\\nProgress: ${progress}%\\nStatus: ${status}\\n\\nDetailed learner record will be available when connected to TES Learning data.`)}
+function prepareReminder(employee){alert(`Prepare a learner-only WhatsApp reminder for ${employee}.\\n\\nPrototype only: no message has been sent. Production sending requires the WhatsApp Business Platform/API, a verified mobile number and learner opt-in.`)}
+function clearFilters(){['search','team','status','course'].forEach(id=>document.getElementById(id).value='');render()}
+function exportCSV(){
+ const q=document.getElementById('search').value.toLowerCase(),t=document.getElementById('team').value,s=document.getElementById('status').value,c=document.getElementById('course').value;
+ const rows=records.filter(r=>(!q||(r.employee+" "+r.course).toLowerCase().includes(q))&&(!t||r.team===t)&&(!s||r.status===s)&&(!c||r.course===c));
+ const csv=[['Employee','Team','Learning activity','Assigned date','Due date','Progress','Status'],...rows.map(r=>[r.employee,r.team,r.course,r.assigned,r.due,r.progress+'%',r.status])].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='TES_Learning_Team_Learning.csv';a.click();URL.revokeObjectURL(a.href);
+}
+render();
+</script>
+</body>
+</html>
