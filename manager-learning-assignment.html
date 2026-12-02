@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Manager Learning Assignment</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select,textarea{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}
+main{max-width:1400px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.panel{margin-top:16px}.panel h2{font-size:17px;margin:0 0 13px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.field textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}.formactions{display:flex;gap:8px;margin-top:13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:900px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1b3549}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.b-assigned{background:#153c4a;color:#72dce0}.b-progress{background:#493c25;color:#ffd18a}.b-complete{background:#173d35;color:#70dfad}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.empty{text-align:center;padding:24px;color:var(--muted)}.note{font-size:12px;color:var(--muted);margin-top:12px}.checklist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:7px}.check{display:flex;align-items:center;gap:8px;background:#091a29;border:1px solid var(--line);border-radius:8px;padding:9px}.check input{accent-color:var(--teal)}.hidden{display:none}
+@media(max-width:850px){header{padding:15px 16px}main{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.checklist{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Learning Assignment</div>
+<h1>Assign Learning to Team</h1>
+<p class="intro">Assign a course to individual employees or a team, set due dates and monitor assignment progress.</p>
+<section class="cards">
+<div class="card"><div class="label">Assignments created</div><div class="value teal" id="totalCount">8</div><div class="muted">Sample and new assignments</div></div>
+<div class="card"><div class="label">Not started</div><div class="value amber" id="notStartedCount">4</div><div class="muted">Assigned but not launched</div></div>
+<div class="card"><div class="label">In progress</div><div class="value teal" id="progressCount">3</div><div class="muted">Learners have started</div></div>
+<div class="card"><div class="label">Completed</div><div class="value green" id="completedCount">1</div><div class="muted">Course completed</div></div>
+</section>
+<section class="panel">
+<h2>Create learning assignment</h2>
+<form id="assignForm">
+<div class="formgrid">
+<div class="field"><label for="course">Course</label><select id="course" required><option value="">Select a course</option><option>Information Security Essentials</option><option>Code of Conduct</option><option>Project Management Fundamentals</option><option>Workplace Health & Safety</option><option>Data Privacy Awareness</option><option>Leadership Foundations</option><option>Power BI Fundamentals</option><option>Effective Communication</option></select></div>
+<div class="field"><label for="targetType">Assign to</label><select id="targetType" onchange="toggleTargets()" required><option value="employee">Selected employees</option><option value="team">Entire team</option></select></div>
+<div class="field full" id="employeeTarget"><label>Select employees</label><div class="checklist" id="employeeChecks"></div></div>
+<div class="field hidden" id="teamTarget"><label for="team">Team</label><select id="team"><option value="">Select team</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select></div>
+<div class="field"><label for="dueDate">Due date</label><input id="dueDate" type="date" required></div>
+<div class="field"><label for="requirement">Assignment type</label><select id="requirement"><option>Recommended</option><option>Required</option><option>Mandatory</option></select></div>
+<div class="field full"><label for="managerNote">Instructions for learners (optional)</label><textarea id="managerNote" placeholder="Add context or guidance for the assigned learning."></textarea></div>
+</div>
+<div class="formactions"><button class="primary" type="submit">Create assignment</button><button type="reset" onclick="setTimeout(toggleTargets,0)">Clear form</button></div>
+</form>
+<div class="note">Prototype only: assignments are added to this page's in-memory sample list. No learner notification is sent. In production, notifications must follow the configured learner-only WhatsApp channel and require opt-in.</div>
+</section>
+<section class="panel">
+<h2>Assignment register</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search employee or course…" oninput="render()">
+<select id="filterTeam" onchange="render()"><option value="">All teams</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select>
+<select id="filterStatus" onchange="render()"><option value="">All statuses</option><option>Assigned</option><option>In progress</option><option>Completed</option></select>
+<select id="filterType" onchange="render()"><option value="">All assignment types</option><option>Recommended</option><option>Required</option><option>Mandatory</option></select>
+<button onclick="resetFilters()">Clear filters</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Team</th><th>Course</th><th>Assigned date</th><th>Due date</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<div class="note">TES Learning · Manager view · Prototype only. Production assignment rules, Supabase persistence, manager scope and course eligibility checks are not connected.</div>
+</main>
+<script>
+const teamMembers=[
+["Amira Patel","Finance"],["Thabo Mokoena","Operations"],["Lerato Nkosi","Technology"],["David Smith","People"],["Nomsa Dlamini","Operations"],["Pieter van der Merwe","Finance"],["Zanele Khumalo","Technology"],["Michael Brown","People"],["Sipho Ndlovu","Operations"],["Fatima Khan","Finance"],["Kagiso Molefe","Technology"],["Grace Williams","People"]
+];
+let assignments=[
+{id:1,employee:"Amira Patel",team:"Finance",course:"Information Security Essentials",assigned:"2026-11-03",due:"2026-12-05",type:"Mandatory",status:"In progress",note:""},
+{id:2,employee:"Amira Patel",team:"Finance",course:"Code of Conduct",assigned:"2026-10-20",due:"2026-11-28",type:"Mandatory",status:"Assigned",note:""},
+{id:3,employee:"Thabo Mokoena",team:"Operations",course:"Workplace Health & Safety",assigned:"2026-10-15",due:"2026-11-25",type:"Mandatory",status:"Completed",note:""},
+{id:4,employee:"Lerato Nkosi",team:"Technology",course:"Data Privacy Awareness",assigned:"2026-11-01",due:"2026-11-30",type:"Required",status:"In progress",note:""},
+{id:5,employee:"David Smith",team:"People",course:"Leadership Foundations",assigned:"2026-11-04",due:"2026-12-08",type:"Recommended",status:"In progress",note:""},
+{id:6,employee:"Nomsa Dlamini",team:"Operations",course:"Information Security Essentials",assigned:"2026-11-05",due:"2026-12-12",type:"Mandatory",status:"Assigned",note:""},
+{id:7,employee:"Pieter van der Merwe",team:"Finance",course:"Data Privacy Awareness",assigned:"2026-10-22",due:"2026-11-29",type:"Required",status:"Assigned",note:""},
+{id:8,employee:"Zanele Khumalo",team:"Technology",course:"Project Management Fundamentals",assigned:"2026-11-22",due:"2026-12-22",type:"Recommended",status:"Assigned",note:""}
+];
+function buildEmployeeChecks(){document.getElementById("employeeChecks").innerHTML=teamMembers.map((m,i)=>`<label class="check"><input type="checkbox" value="${m[0]}" id="emp${i}"> ${m[0]} <span class="muted">· ${m[1]}</span></label>`).join("")}
+function toggleTargets(){const isTeam=document.getElementById("targetType").value==="team";document.getElementById("employeeTarget").classList.toggle("hidden",isTeam);document.getElementById("teamTarget").classList.toggle("hidden",!isTeam)}
+function badge(s){return s==="Completed"?"b-complete":s==="In progress"?"b-progress":"b-assigned"}
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("filterTeam").value,s=document.getElementById("filterStatus").value,ty=document.getElementById("filterType").value;
+const rows=assignments.filter(a=>(!q||(a.employee+" "+a.course).toLowerCase().includes(q))&&(!t||a.team===t)&&(!s||a.status===s)&&(!ty||a.type===ty));
+document.getElementById("rows").innerHTML=rows.length?rows.map(a=>`<tr><td><strong>${a.employee}</strong></td><td>${a.team}</td><td>${a.course}</td><td>${a.assigned}</td><td>${a.due}</td><td>${a.type}</td><td><span class="badge ${badge(a.status)}">${a.status}</span></td><td><div class="actions"><button onclick="viewAssignment(${a.id})">View</button><button onclick="changeStatus(${a.id})">Update status</button></div></td></tr>`).join(""):'<tr><td colspan="8" class="empty">No assignments match your filters.</td></tr>';
+document.getElementById("totalCount").textContent=assignments.length;
+document.getElementById("notStartedCount").textContent=assignments.filter(a=>a.status==="Assigned").length;
+document.getElementById("progressCount").textContent=assignments.filter(a=>a.status==="In progress").length;
+document.getElementById("completedCount").textContent=assignments.filter(a=>a.status==="Completed").length;
+}
+document.getElementById("assignForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const course=document.getElementById("course").value,type=document.getElementById("targetType").value,due=document.getElementById("dueDate").value,requirement=document.getElementById("requirement").value,note=document.getElementById("managerNote").value;
+ let selected=[];
+ if(type==="team"){const team=document.getElementById("team").value;if(!team){alert("Select a team.");return}selected=teamMembers.filter(m=>m[1]===team)}
+ else{selected=[...document.querySelectorAll("#employeeChecks input:checked")].map(el=>teamMembers.find(m=>m[0]===el.value));if(!selected.length){alert("Select at least one employee.");return}}
+ let added=0;selected.forEach(m=>{if(!assignments.some(a=>a.employee===m[0]&&a.course===course&&a.status!=="Completed")){assignments.unshift({id:Date.now()+added,employee:m[0],team:m[1],course,assigned:new Date().toISOString().slice(0,10),due,type:requirement,status:"Assigned",note});added++}});
+ e.target.reset();toggleTargets();buildEmployeeChecks();render();alert(`${added} assignment(s) added to the prototype list. No notifications were sent.`);
+});
+function viewAssignment(id){const a=assignments.find(x=>x.id===id);alert(`Learning assignment\\n\\nEmployee: ${a.employee}\\nTeam: ${a.team}\\nCourse: ${a.course}\\nAssigned: ${a.assigned}\\nDue: ${a.due}\\nType: ${a.type}\\nStatus: ${a.status}\\nInstructions: ${a.note||"None"}`)}
+function changeStatus(id){const a=assignments.find(x=>x.id===id);const next=prompt("Update status: Assigned, In progress or Completed",a.status);if(next===null)return;if(!["Assigned","In progress","Completed"].includes(next)){alert("Choose Assigned, In progress or Completed.");return}a.status=next;render()}
+function resetFilters(){["search","filterTeam","filterStatus","filterType"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("filterTeam").value,s=document.getElementById("filterStatus").value,ty=document.getElementById("filterType").value;const rows=assignments.filter(a=>(!q||(a.employee+" "+a.course).toLowerCase().includes(q))&&(!t||a.team===t)&&(!s||a.status===s)&&(!ty||a.type===ty));const csv=[["Employee","Team","Course","Assigned date","Due date","Type","Status","Instructions"],...rows.map(a=>[a.employee,a.team,a.course,a.assigned,a.due,a.type,a.status,a.note])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));link.download="TES_Learning_Manager_Assignments.csv";link.click();URL.revokeObjectURL(link.href)}
+buildEmployeeChecks();toggleTargets();render();
+</script>
+</body></html>
