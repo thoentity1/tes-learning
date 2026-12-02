@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TES Learning | Manager Training Progress</title>
+<style>
+:root{--bg:#081522;--panel:#102438;--panel2:#142d43;--line:#25465d;--text:#e8f2f7;--muted:#9bb1bf;--teal:#20c6bd;--green:#63d5a3;--amber:#f2bd62;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}.shell{max-width:1450px;margin:auto;padding:28px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#147d9a);display:grid;place-items:center;color:#06202a;font-weight:900}.brand strong{display:block;font-size:18px}.brand small,.muted,.sub{color:var(--muted)}.tag{border:1px solid var(--line);border-radius:25px;padding:8px 13px;color:var(--muted)}h1{font-size:27px;margin:0 0 5px}h2{font-size:16px;margin:0 0 15px}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.intro p{margin:0;color:var(--muted)}.btn{border:1px solid var(--line);background:#18364d;color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600}.btn.primary{background:var(--teal);border-color:var(--teal);color:#062329}.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,1fr);margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.label{font-size:12px;color:var(--muted)}.value{font-size:27px;font-weight:750;margin:7px 0 2px}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.columns{grid-template-columns:1.2fr 1fr;margin-bottom:18px}.progress-row{display:grid;grid-template-columns:125px 1fr 48px;gap:10px;align-items:center;margin:14px 0}.track{height:9px;background:#203d51;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--teal);border-radius:20px}.filters{display:flex;gap:9px;flex-wrap:wrap;padding:0 18px 16px}.filters input,.filters select{background:#0a1b2a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 11px}.filters input{flex:1;min-width:190px}.table-card{padding:0;overflow:hidden}.table-head{padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:13px 14px;border-top:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#0d2031}td{font-size:13px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#294357}.pill.complete{background:#173d37;color:var(--green)}.pill.progress{background:#173b4b;color:#83dce8}.pill.overdue{background:#482b32;color:var(--red)}.pill.due{background:#47391f;color:var(--amber)}.smallbar{width:95px;height:7px;background:#203d51;border-radius:12px;display:inline-block;vertical-align:middle;margin-right:7px;overflow:hidden}.smallbar i{display:block;height:100%;background:var(--teal)}.notice{border:1px solid #315b70;background:#102b3d;color:#b8d7e5;padding:12px 14px;border-radius:10px;margin-bottom:17px;font-size:12px}.empty{display:none;padding:25px;text-align:center;color:var(--muted)}.foot{font-size:12px;color:var(--muted);margin-top:15px}@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.shell{padding:18px}}@media(max-width:520px){.intro,.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.value{font-size:22px}}
+</style></head><body><div class="shell">
+<header class="top"><div class="brand"><div class="logo">TES</div><div><strong>TES LEARNING</strong><small>Manager workspace</small></div></div><div class="tag">TEAM LEARNING · PROTOTYPE</div></header>
+<section class="intro"><div><h1>Training Progress & Completion</h1><p>Monitor your team's learning activity, completion and upcoming training deadlines.</p></div><button class="btn primary" id="export">Export progress CSV</button></section>
+<div class="notice">Demonstration data only. In the connected TES Learning platform, team visibility will be controlled by manager permissions and organisational reporting relationships.</div>
+<section class="grid metrics">
+<div class="card"><div class="label">Team members</div><div class="value">42</div><div class="sub">Across your reporting team</div></div>
+<div class="card"><div class="label">Assigned learning</div><div class="value">126</div><div class="sub">Courses and learning activities</div></div>
+<div class="card"><div class="label">Completed</div><div class="value green">84</div><div class="sub">66.7% completion rate</div></div>
+<div class="card"><div class="label">Overdue</div><div class="value red">11</div><div class="sub">Requires follow-up with learners</div></div>
+</section>
+<section class="grid columns">
+<div class="card"><h2>Team completion overview</h2>
+<div class="progress-row"><span>Completed</span><div class="track"><div class="fill" style="width:66.7%"></div></div><strong>66.7%</strong></div>
+<div class="progress-row"><span>In progress</span><div class="track"><div class="fill" style="width:19.8%;background:#4da9c5"></div></div><strong>19.8%</strong></div>
+<div class="progress-row"><span>Not started</span><div class="track"><div class="fill" style="width:4.8%;background:#7891a2"></div></div><strong>4.8%</strong></div>
+<div class="progress-row"><span>Overdue</span><div class="track"><div class="fill" style="width:8.7%;background:#d66c76"></div></div><strong>8.7%</strong></div>
+<p class="sub">Completion status across assigned learning activities.</p></div>
+<div class="card"><h2>Mandatory training snapshot</h2>
+<div style="display:flex;justify-content:space-between;margin:16px 0"><span class="muted">Completed</span><strong class="green">91%</strong></div><div class="track"><div class="fill" style="width:91%"></div></div>
+<div style="display:flex;justify-content:space-between;margin:20px 0 8px"><span class="muted">Outstanding</span><strong class="amber">9%</strong></div><div class="track"><div class="fill" style="width:9%;background:#e4ae4d"></div></div>
+<p class="sub" style="margin-top:20px">Focus on overdue compliance and safety activities first.</p></div>
+</section>
+<section class="card table-card">
+<div class="table-head"><div><h2 style="margin:0 0 3px">Individual learning progress</h2><div class="sub">Sample team records with due dates and course status.</div></div><span class="pill progress" id="count">8 records</span></div>
+<div class="filters"><input id="search" placeholder="Search employee or course…"><select id="status"><option value="">All statuses</option><option>Completed</option><option>In progress</option><option>Not started</option><option>Overdue</option><option>Due soon</option></select><select id="team"><option value="">All departments</option><option>Engineering</option><option>Operations</option><option>Finance</option><option>People</option></select></div>
+<div class="table-wrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Course</th><th>Progress</th><th>Due date</th><th>Status</th><th>Last activity</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty">No matching learning records.</div></div></section>
+<p class="foot">This page is a frontend prototype. Progress values are sample data and are not live learner records. No learner notifications are sent from this page; configured learner notifications in TES Learning are WhatsApp-only.</p>
+</div>
+<script>
+const data=[
+{employee:"Lerato Mokoena",dept:"Engineering",course:"Cloud Security Fundamentals",progress:100,due:"2026-11-30",status:"Completed",last:"2026-11-26"},
+{employee:"Thabo Nkosi",dept:"Operations",course:"Frontline Leadership Programme",progress:65,due:"2026-12-10",status:"In progress",last:"2026-12-01"},
+{employee:"Ayesha Khan",dept:"Finance",course:"Data Protection Awareness",progress:0,due:"2026-12-05",status:"Overdue",last:"—"},
+{employee:"Sipho Dlamini",dept:"Engineering",course:"Electrical Safety Refresher",progress:30,due:"2026-12-08",status:"In progress",last:"2026-11-29"},
+{employee:"Nomsa Pillay",dept:"People",course:"Workplace Conduct",progress:100,due:"2026-12-15",status:"Completed",last:"2026-11-22"},
+{employee:"Kabelo Molefe",dept:"Operations",course:"Health & Safety Essentials",progress:0,due:"2026-12-04",status:"Overdue",last:"—"},
+{employee:"Fatima Ismail",dept:"Finance",course:"Advanced Excel & Power BI",progress:15,due:"2026-12-20",status:"In progress",last:"2026-12-02"},
+{employee:"Daniel Botha",dept:"Engineering",course:"Project Risk Management",progress:0,due:"2026-12-18",status:"Not started",last:"—"}
+];
+function render(){const q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("status").value,t=document.getElementById("team").value;const list=data.filter(x=>(!q||(x.employee+" "+x.course).toLowerCase().includes(q))&&(!s||x.status===s)&&(!t||x.dept===t));document.getElementById("rows").innerHTML=list.map(x=>`<tr><td><strong>${x.employee}</strong></td><td>${x.dept}</td><td>${x.course}</td><td><span class="smallbar"><i style="width:${x.progress}%"></i></span>${x.progress}%</td><td>${x.due}</td><td><span class="pill ${x.status==="Completed"?"complete":x.status==="Overdue"?"overdue":x.status==="Due soon"?"due":"progress"}">${x.status}</span></td><td>${x.last}</td></tr>`).join("");document.getElementById("empty").style.display=list.length?"none":"block";document.getElementById("count").textContent=list.length+" records"}
+["search","status","team"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
+document.getElementById("export").onclick=()=>{const rows=[["Employee","Department","Course","Progress","Due Date","Status","Last Activity"],...data.map(x=>[x.employee,x.dept,x.course,x.progress+"%",x.due,x.status,x.last])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n");const a=document.createElement("a");const u=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=u;a.download="TES_Learning_Team_Training_Progress.csv";a.click();URL.revokeObjectURL(u)};
+render();
+</script></body></html>
