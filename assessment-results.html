@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TES Learning | Assessment Results</title>
+<style>
+:root{--navy:#071827;--panel:#102d42;--teal:#18c6bd;--teal2:#72e1d8;--text:#eef7fb;--muted:#9db2c1;--line:rgba(157,190,207,.17);--green:#68d6a2;--red:#ff858b;--amber:#f3c66b}
+*{box-sizing:border-box}body{margin:0;background:#081b2a;color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}.top{height:70px;background:#061522;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal),#087e91);display:grid;place-items:center;color:#05202a;font-weight:900}.brand b{display:block;font-size:15px}.brand small{font-size:10px;color:var(--muted);letter-spacing:1.4px}.top a{color:var(--teal2);text-decoration:none;font-size:12px}.wrap{max-width:1050px;margin:32px auto;padding:0 20px}.crumb{font-size:12px;color:var(--muted);margin-bottom:18px}.crumb b{color:#fff}.hero{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#12364a,#0d2639);padding:28px;display:grid;grid-template-columns:1fr 210px;gap:20px;align-items:center}.eyebrow{font-size:10px;color:var(--teal2);font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:27px;margin:6px 0}.hero p{color:var(--muted);font-size:13px;margin:0}.scorebox{text-align:center;border-left:1px solid var(--line);padding-left:20px}.score{font-size:48px;font-weight:900;line-height:1.2;color:var(--teal2)}.badge{display:inline-block;margin-top:7px;padding:5px 13px;border-radius:30px;background:rgba(104,214,162,.14);color:var(--green);font-size:11px;font-weight:900}.badge.fail{background:rgba(255,133,139,.13);color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}.stat,.card{background:linear-gradient(145deg,#102d42,#0d2639);border:1px solid var(--line);border-radius:13px}.stat{padding:15px 17px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:5px}.card{padding:20px;margin-bottom:16px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.card h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.review{border:1px solid var(--line);border-radius:9px;padding:13px;margin:9px 0}.reviewtop{display:flex;justify-content:space-between;gap:12px}.review strong{font-size:12px}.mark{font-size:10px;font-weight:900}.correct{color:var(--green)}.incorrect{color:var(--red)}.review p{font-size:12px;color:var(--muted);margin:8px 0 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#15364b;color:#eaf7fa;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:800;text-decoration:none;display:inline-block}.btn.primary{background:var(--teal);border-color:var(--teal);color:#05202a}.notice{background:rgba(24,198,189,.07);border:1px solid rgba(24,198,189,.2);padding:13px;border-radius:9px;color:#c5e8e5;font-size:11px}.footer{color:var(--muted);font-size:10px;text-align:center;padding:10px}.hidden{display:none}
+@media(max-width:700px){.top{padding:0 14px}.wrap{padding:0 13px;margin:20px auto}.hero{grid-template-columns:1fr;padding:20px}.scorebox{border-left:0;border-top:1px solid var(--line);padding:15px 0 0}.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">TES</div><div><b>TES LEARNING</b><small>ASSESSMENT CENTRE</small></div></div><a href="my-learning.html">← Return to My Learning</a></header>
+<main class="wrap">
+<div class="crumb">TES Learning / My Learning / Assessment / <b>Results</b></div>
+<section class="hero">
+ <div><div class="eyebrow">Assessment completed</div><h1 id="courseTitle">Workplace Safety Awareness</h1><p id="summary">Your assessment result and attempt details are shown below.</p></div>
+ <div class="scorebox"><div class="score" id="score">—</div><div class="badge" id="badge">RESULT PENDING</div></div>
+</section>
+<section class="stats">
+ <div class="stat"><small>Correct Answers</small><strong id="correct">—</strong></div>
+ <div class="stat"><small>Total Questions</small><strong id="total">—</strong></div>
+ <div class="stat"><small>Pass Mark</small><strong id="passMark">80%</strong></div>
+ <div class="stat"><small>Attempt Number</small><strong id="attempt">1</strong></div>
+</section>
+<section class="card">
+ <div class="cardhead"><div><h2>Assessment Review</h2><div class="muted">Review your submitted responses and the correct answers.</div></div><span class="muted" id="completedAt">Completion date: —</span></div>
+ <div id="reviewList"><div class="notice">No assessment response data was supplied. When connected to the assessment engine, this page will display the learner's submitted answers and marking feedback.</div></div>
+</section>
+<section class="card">
+ <div class="cardhead"><div><h2>Next Steps</h2><div class="muted">Available actions depend on the course's assessment and retake policy.</div></div></div>
+ <div id="passNotice" class="notice">Your result will determine whether the course is marked as passed and whether a certificate can be issued.</div>
+ <div class="actions" style="margin-top:16px">
+  <a class="btn primary" href="my-learning.html">Return to My Learning</a>
+  <a class="btn" href="assessment-player.html" id="retake">Retake Assessment</a>
+  <button class="btn" onclick="window.print()">Print Results</button>
+  <button class="btn" onclick="downloadTranscript()">Download Result Summary</button>
+ </div>
+</section>
+<div class="footer">TES Learning · Assessment Results · Prototype</div>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+const scoreParam=params.get('score'), totalParam=Number(params.get('total')||10), pass=Number(params.get('passMark')||80), attemptNo=params.get('attempt')||'1';
+const title=params.get('title')||'Workplace Safety Awareness';
+document.getElementById('courseTitle').textContent=title;
+document.getElementById('passMark').textContent=pass+'%';
+document.getElementById('attempt').textContent=attemptNo;
+document.getElementById('total').textContent=totalParam;
+document.getElementById('retake').href='assessment-player.html?title='+encodeURIComponent(title);
+if(scoreParam!==null && scoreParam!=='' && Number.isFinite(Number(scoreParam))){
+ const score=Math.max(0,Math.min(100,Number(scoreParam))),correctCount=Math.round(score/100*totalParam),passed=score>=pass;
+ document.getElementById('score').textContent=score+'%';
+ document.getElementById('correct').textContent=correctCount+' / '+totalParam;
+ document.getElementById('badge').textContent=passed?'PASSED':'NOT PASSED';
+ document.getElementById('badge').classList.toggle('fail',!passed);
+ document.getElementById('summary').textContent=passed?'Congratulations. You achieved the required pass mark.':'You did not achieve the required pass mark. Review the learning material before any permitted retake.';
+ document.getElementById('completedAt').textContent='Completion date: '+(params.get('date')||new Date().toLocaleDateString());
+ document.getElementById('passNotice').textContent=passed?'You have met the assessment pass requirement. Certificate eligibility will be confirmed when course completion rules are connected.':'A retake may be available subject to the course attempt limit and administrator policy.';
+}else{
+ document.getElementById('score').textContent='—';
+ document.getElementById('correct').textContent='—';
+}
+function downloadTranscript(){
+ const text=['TES LEARNING - ASSESSMENT RESULT','Assessment: '+title,'Score: '+(scoreParam===null?'Not available':scoreParam+'%'),'Pass mark: '+pass+'%','Attempt: '+attemptNo,'Total questions: '+totalParam,'Date: '+(params.get('date')||'Not recorded'),'Note: Prototype summary; live learner record integration pending.'].join('\n');
+ const blob=new Blob([text],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='TES_Assessment_Result.txt';a.click();URL.revokeObjectURL(url);
+}
+</script>
+</body></html>
