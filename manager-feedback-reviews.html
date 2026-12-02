@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Manager Feedback & Reviews</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select,textarea{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}
+main{max-width:1400px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.panel{margin-top:16px}.panel h2{font-size:17px;margin:0 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:950px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1b3549}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.b-open{background:#153c4a;color:#72dce0}.b-due{background:#493c25;color:#ffd18a}.b-received{background:#173d35;color:#70dfad}.b-closed{background:#303b4a;color:#c5d1dd}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.field textarea{min-height:75px;resize:vertical}.field.full{grid-column:1/-1}.formactions{display:flex;gap:8px;margin-top:13px}.empty{text-align:center;padding:24px;color:var(--muted)}.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:850px){header{padding:15px 16px}main{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Feedback & Reviews</div>
+<h1>Feedback & Development Reviews</h1>
+<p class="intro">Request structured feedback, review responses and record agreed development outcomes for your team.</p>
+<section class="cards">
+<div class="card"><div class="label">Feedback requests</div><div class="value teal" id="requestCount">8</div><div class="muted">Current sample requests</div></div>
+<div class="card"><div class="label">Awaiting response</div><div class="value amber" id="awaitingCount">3</div><div class="muted">Open feedback requests</div></div>
+<div class="card"><div class="label">Responses received</div><div class="value green" id="receivedCount">4</div><div class="muted">Ready for manager review</div></div>
+<div class="card"><div class="label">Reviews recorded</div><div class="value" id="reviewedCount">1</div><div class="muted">Completed review outcomes</div></div>
+</section>
+<section class="panel">
+<h2>Create feedback request</h2>
+<form id="requestForm">
+<div class="formgrid">
+<div class="field"><label for="employee">Employee receiving feedback</label><select id="employee" required><option value="">Select employee</option><option>Amira Patel</option><option>Thabo Mokoena</option><option>Lerato Nkosi</option><option>David Smith</option><option>Nomsa Dlamini</option><option>Pieter van der Merwe</option><option>Zanele Khumalo</option><option>Michael Brown</option><option>Sipho Ndlovu</option><option>Fatima Khan</option><option>Kagiso Molefe</option><option>Grace Williams</option></select></div>
+<div class="field"><label for="requester">Feedback requested from</label><input id="requester" required placeholder="Colleague, project lead or manager"></div>
+<div class="field"><label for="topic">Feedback topic</label><select id="topic" required><option value="">Select topic</option><option>Communication</option><option>Collaboration</option><option>Leadership</option><option>Technical capability</option><option>Problem solving</option><option>Customer service</option><option>General development</option></select></div>
+<div class="field"><label for="due">Response due date</label><input id="due" type="date" required></div>
+<div class="field full"><label for="prompt">Guidance / questions</label><textarea id="prompt" placeholder="What would you like the feedback provider to comment on?"></textarea></div>
+</div><div class="formactions"><button class="primary" type="submit">Create feedback request</button><button type="reset">Clear form</button></div>
+</form>
+<div class="note">Prototype only: this creates a local sample request record. No message or notification is sent.</div>
+</section>
+<section class="panel">
+<h2>Feedback request register</h2>
+<div class="toolbar"><input id="search" placeholder="Search employee, provider or topic…" oninput="render()"><select id="status" onchange="render()"><option value="">All statuses</option><option>Awaiting response</option><option>Response received</option><option>Review recorded</option></select><select id="topicFilter" onchange="render()"><option value="">All topics</option><option>Communication</option><option>Collaboration</option><option>Leadership</option><option>Technical capability</option><option>Problem solving</option><option>Customer service</option><option>General development</option></select><button onclick="resetFilters()">Clear filters</button></div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Feedback provider</th><th>Topic</th><th>Requested</th><th>Due date</th><th>Status</th><th>Manager action</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<div class="note">TES Learning · Manager view · Prototype only. Feedback privacy, role-based access, consent, Supabase storage and review workflows must be configured before production use.</div>
+</main>
+<script>
+let requests=[
+{id:1,employee:"Amira Patel",provider:"Project Lead",topic:"Communication",requested:"2026-11-18",due:"2026-12-05",status:"Awaiting response",prompt:"Clarity and timeliness of project updates.",response:""},
+{id:2,employee:"Thabo Mokoena",provider:"Operations Manager",topic:"Collaboration",requested:"2026-11-15",due:"2026-11-30",status:"Response received",prompt:"Teamwork and coordination.",response:"Works well with colleagues; could share progress updates more consistently."},
+{id:3,employee:"Lerato Nkosi",provider:"Technical Lead",topic:"Problem solving",requested:"2026-11-20",due:"2026-12-08",status:"Awaiting response",prompt:"Approach to resolving technical issues.",response:""},
+{id:4,employee:"David Smith",provider:"Team Member",topic:"Leadership",requested:"2026-10-28",due:"2026-11-20",status:"Review recorded",prompt:"Coaching and delegation.",response:"Supportive and approachable; clearer delegation would help the team."},
+{id:5,employee:"Nomsa Dlamini",provider:"Site Supervisor",topic:"Technical capability",requested:"2026-11-22",due:"2026-12-10",status:"Response received",prompt:"Application of safety procedures.",response:"Demonstrates care and follows procedures; more confidence with incident reporting."},
+{id:6,employee:"Pieter van der Merwe",provider:"Finance Colleague",topic:"Collaboration",requested:"2026-11-12",due:"2026-11-29",status:"Response received",prompt:"Cross-team working.",response:"Reliable and helpful when resolving shared reporting issues."},
+{id:7,employee:"Zanele Khumalo",provider:"Project Manager",topic:"Problem solving",requested:"2026-11-25",due:"2026-12-12",status:"Awaiting response",prompt:"Planning and estimation.",response:""},
+{id:8,employee:"Michael Brown",provider:"Department Head",topic:"Leadership",requested:"2026-11-05",due:"2026-11-26",status:"Response received",prompt:"Team leadership and coaching.",response:"Builds trust; should make more time for structured coaching."}
+];
+function badge(s){return s==="Response received"?"b-received":s==="Review recorded"?"b-closed":"b-open"}
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("status").value,t=document.getElementById("topicFilter").value;
+const rows=requests.filter(r=>(!q||(r.employee+" "+r.provider+" "+r.topic).toLowerCase().includes(q))&&(!s||r.status===s)&&(!t||r.topic===t));
+document.getElementById("rows").innerHTML=rows.length?rows.map(r=>`<tr><td><strong>${r.employee}</strong></td><td>${r.provider}</td><td>${r.topic}</td><td>${r.requested}</td><td>${r.due}</td><td><span class="badge ${badge(r.status)}">${r.status}</span></td><td><div class="actions"><button onclick="viewRequest(${r.id})">View</button>${r.status==="Response received"?`<button onclick="recordReview(${r.id})">Record review</button>`:""}</div></td></tr>`).join(""):'<tr><td colspan="7" class="empty">No feedback requests match your filters.</td></tr>';
+document.getElementById("requestCount").textContent=requests.length;
+document.getElementById("awaitingCount").textContent=requests.filter(r=>r.status==="Awaiting response").length;
+document.getElementById("receivedCount").textContent=requests.filter(r=>r.status==="Response received").length;
+document.getElementById("reviewedCount").textContent=requests.filter(r=>r.status==="Review recorded").length;
+}
+document.getElementById("requestForm").addEventListener("submit",e=>{e.preventDefault();requests.unshift({id:Date.now(),employee:employee.value,provider:requester.value,topic:topic.value,requested:new Date().toISOString().slice(0,10),due:due.value,status:"Awaiting response",prompt:prompt.value,response:""});e.target.reset();render();alert("Feedback request added to the local prototype. No notification has been sent.")});
+function viewRequest(id){const r=requests.find(x=>x.id===id);alert(`Feedback request\\n\\nEmployee: ${r.employee}\\nProvider: ${r.provider}\\nTopic: ${r.topic}\\nRequested: ${r.requested}\\nDue: ${r.due}\\nStatus: ${r.status}\\nGuidance: ${r.prompt||"—"}\\n\\nResponse:\\n${r.response||"No response received yet."}`)}
+function recordReview(id){const r=requests.find(x=>x.id===id);const outcome=prompt("Record manager review outcome / agreed next step:", "Discuss feedback and agree development action");if(outcome===null)return;r.response+="\\n\\nManager review outcome: "+outcome;r.status="Review recorded";render();alert("Manager review recorded in the local prototype only.")}
+function resetFilters(){["search","status","topicFilter"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("status").value,t=document.getElementById("topicFilter").value;const rows=requests.filter(r=>(!q||(r.employee+" "+r.provider+" "+r.topic).toLowerCase().includes(q))&&(!s||r.status===s)&&(!t||r.topic===t));const csv=[["Employee","Feedback provider","Topic","Requested","Due date","Status","Guidance","Response"],...rows.map(r=>[r.employee,r.provider,r.topic,r.requested,r.due,r.status,r.prompt,r.response])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="TES_Learning_Manager_Feedback.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
