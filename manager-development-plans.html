@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Manager Development Plans</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select,textarea{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}main{max-width:1400px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.panel{margin-top:16px}.panel h2{font-size:17px;margin:0 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:980px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1b3549}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.b-active{background:#153c4a;color:#72dce0}.b-review{background:#493c25;color:#ffd18a}.b-complete{background:#173d35;color:#70dfad}.b-planned{background:#303b4a;color:#c5d1dd}.bar{height:7px;background:#20384b;border-radius:8px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--teal)}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.field.full{grid-column:1/-1}.field textarea{min-height:75px;resize:vertical}.formactions{display:flex;gap:8px;margin-top:13px}.empty{text-align:center;padding:24px;color:var(--muted)}.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:850px){header{padding:15px 16px}main{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Development Plans</div>
+<h1>Employee Development Plans</h1>
+<p class="intro">Agree development objectives, actions, learning interventions and review milestones with team members.</p>
+<section class="cards">
+<div class="card"><div class="label">Active development plans</div><div class="value teal" id="activeCount">6</div><div class="muted">Currently in progress</div></div>
+<div class="card"><div class="label">Actions in progress</div><div class="value">11</div><div class="muted">Learning and workplace activities</div></div>
+<div class="card"><div class="label">Reviews due</div><div class="value amber">3</div><div class="muted">Scheduled for the next 30 days</div></div>
+<div class="card"><div class="label">Plans completed</div><div class="value green">2</div><div class="muted">Objectives reviewed and closed</div></div>
+</section>
+<section class="panel">
+<h2>Create development plan</h2>
+<form id="planForm">
+<div class="formgrid">
+<div class="field"><label for="employee">Employee</label><select id="employee" required><option value="">Select employee</option><option>Amira Patel</option><option>Thabo Mokoena</option><option>Lerato Nkosi</option><option>David Smith</option><option>Nomsa Dlamini</option><option>Pieter van der Merwe</option><option>Zanele Khumalo</option><option>Michael Brown</option><option>Sipho Ndlovu</option><option>Fatima Khan</option><option>Kagiso Molefe</option><option>Grace Williams</option></select></div>
+<div class="field"><label for="focus">Development focus</label><select id="focus" required><option value="">Select focus area</option><option>Leadership</option><option>Communication</option><option>Data Analysis</option><option>Digital Literacy</option><option>Project Management</option><option>Risk Management</option><option>Technical Skills</option><option>Career Development</option></select></div>
+<div class="field"><label for="objective">Development objective</label><input id="objective" required placeholder="What capability should improve?"></div>
+<div class="field"><label for="action">Planned action / intervention</label><input id="action" required placeholder="Course, coaching, project or mentoring"></div>
+<div class="field"><label for="target">Target date</label><input id="target" type="date" required></div>
+<div class="field"><label for="review">Next review date</label><input id="review" type="date"></div>
+<div class="field full"><label for="notes">Manager notes / agreed measures</label><textarea id="notes" placeholder="Record expected outcomes and how progress will be reviewed."></textarea></div>
+</div><div class="formactions"><button class="primary" type="submit">Add development plan</button><button type="reset">Clear form</button></div>
+</form>
+<div class="note">Prototype behaviour: new plans are added to this page's in-memory list and are not saved to a database.</div>
+</section>
+<section class="panel">
+<h2>Development plan register</h2>
+<div class="toolbar"><input id="search" placeholder="Search employee, objective or action…" oninput="render()"><select id="status" onchange="render()"><option value="">All statuses</option><option>Planned</option><option>In progress</option><option>Review due</option><option>Completed</option></select><select id="focusFilter" onchange="render()"><option value="">All focus areas</option><option>Leadership</option><option>Communication</option><option>Data Analysis</option><option>Digital Literacy</option><option>Project Management</option><option>Risk Management</option><option>Technical Skills</option><option>Career Development</option></select><button onclick="resetFilters()">Clear filters</button></div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Development objective</th><th>Planned action</th><th>Target date</th><th>Next review</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<div class="note">TES Learning · Manager view · Prototype only. Production requires employee/manager authentication, Supabase persistence, access controls and an agreed development-plan approval workflow.</div>
+</main>
+<script>
+let plans=[
+{id:1,employee:"Amira Patel",focus:"Data Analysis",objective:"Strengthen reporting and data interpretation",action:"Complete Power BI intermediate learning path",target:"2027-02-28",review:"2026-12-18",progress:35,status:"In progress",notes:"Apply skills to monthly reporting."},
+{id:2,employee:"Thabo Mokoena",focus:"Project Management",objective:"Improve project planning capability",action:"Attend project planning workshop and shadow project lead",target:"2027-03-15",review:"2026-12-15",progress:20,status:"In progress",notes:"Review delivery plan at next check-in."},
+{id:3,employee:"Lerato Nkosi",focus:"Communication",objective:"Improve stakeholder communication",action:"Lead two cross-functional project updates",target:"2027-01-31",review:"2026-12-20",progress:55,status:"In progress",notes:"Gather stakeholder feedback."},
+{id:4,employee:"David Smith",focus:"Leadership",objective:"Build coaching and delegation skills",action:"Complete Leadership Foundations and monthly coaching sessions",target:"2027-04-30",review:"2026-12-22",progress:15,status:"Planned",notes:"Agree coaching schedule."},
+{id:5,employee:"Nomsa Dlamini",focus:"Risk Management",objective:"Improve operational risk awareness",action:"Complete risk management course and workplace assessment",target:"2027-01-20",review:"2026-12-10",progress:70,status:"Review due",notes:"Manager to review practical assessment."},
+{id:6,employee:"Pieter van der Merwe",focus:"Digital Literacy",objective:"Increase confidence with digital tools",action:"Complete digital productivity learning modules",target:"2027-02-15",review:"2026-12-19",progress:100,status:"Completed",notes:"Objective achieved."},
+{id:7,employee:"Zanele Khumalo",focus:"Project Management",objective:"Improve delivery estimation",action:"Apply estimation techniques on a supervised project",target:"2027-03-31",review:"2027-01-15",progress:10,status:"Planned",notes:"Set baseline measures."},
+{id:8,employee:"Michael Brown",focus:"Leadership",objective:"Strengthen team leadership capability",action:"Peer mentoring and leadership course",target:"2027-03-01",review:"2026-12-29",progress:45,status:"In progress",notes:"Review team feedback."}
+];
+function badge(s){return s==="Completed"?"b-complete":s==="Review due"?"b-review":s==="In progress"?"b-active":"b-planned"}
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("status").value,f=document.getElementById("focusFilter").value;
+const rows=plans.filter(p=>(!q||(p.employee+" "+p.objective+" "+p.action).toLowerCase().includes(q))&&(!s||p.status===s)&&(!f||p.focus===f));
+document.getElementById("rows").innerHTML=rows.length?rows.map(p=>`<tr><td><strong>${p.employee}</strong><div class="muted" style="font-size:11px">${p.focus}</div></td><td>${p.objective}</td><td>${p.action}</td><td>${p.target}</td><td>${p.review||"—"}</td><td>${p.progress}%<div class="bar"><span style="width:${p.progress}%"></span></div></td><td><span class="badge ${badge(p.status)}">${p.status}</span></td><td><div class="actions"><button onclick="viewPlan(${p.id})">View</button><button onclick="updateProgress(${p.id})">Update</button></div></td></tr>`).join(""):'<tr><td colspan="8" class="empty">No development plans match your filters.</td></tr>';
+document.getElementById("activeCount").textContent=plans.filter(p=>p.status==="In progress"||p.status==="Planned"||p.status==="Review due").length;
+}
+document.getElementById("planForm").addEventListener("submit",e=>{e.preventDefault();const p={id:Date.now(),employee:employee.value,focus:focus.value,objective:objective.value,action:action.value,target:target.value,review:review.value,progress:0,status:"Planned",notes:notes.value};plans.unshift(p);e.target.reset();render();alert("Development plan added to the prototype list. It has not been saved to Supabase.")});
+function viewPlan(id){const p=plans.find(x=>x.id===id);alert(`Development plan\\n\\nEmployee: ${p.employee}\\nFocus: ${p.focus}\\nObjective: ${p.objective}\\nAction: ${p.action}\\nTarget: ${p.target}\\nNext review: ${p.review||"Not set"}\\nProgress: ${p.progress}%\\nStatus: ${p.status}\\nNotes: ${p.notes||"—"}`)}
+function updateProgress(id){const p=plans.find(x=>x.id===id);const v=prompt("Enter progress percentage (0–100):",p.progress);if(v===null)return;const n=Number(v);if(!Number.isInteger(n)||n<0||n>100){alert("Enter a whole number from 0 to 100.");return}p.progress=n;if(n===100)p.status="Completed";else if(p.status==="Completed")p.status="In progress";render()}
+function resetFilters(){["search","status","focusFilter"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("status").value,f=document.getElementById("focusFilter").value;const rows=plans.filter(p=>(!q||(p.employee+" "+p.objective+" "+p.action).toLowerCase().includes(q))&&(!s||p.status===s)&&(!f||p.focus===f));const csv=[["Employee","Focus","Objective","Action","Target date","Next review","Progress","Status","Notes"],...rows.map(p=>[p.employee,p.focus,p.objective,p.action,p.target,p.review,p.progress+"%",p.status,p.notes])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="TES_Learning_Development_Plans.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
