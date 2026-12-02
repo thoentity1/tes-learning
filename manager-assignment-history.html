@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TES Learning | Assignment History</title>
+<style>
+:root{--bg:#071321;--panel:#0e2032;--panel2:#132a40;--line:#25445b;--text:#e8f2f8;--muted:#9bb1c1;--teal:#21c6c2;--green:#49c58a;--amber:#f2b95d;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 28px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.brand{font-size:19px;font-weight:800}.brand span{color:var(--teal)}button,input,select{font:inherit}button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);cursor:pointer}button.primary{background:#109b9a;border-color:#109b9a;color:#04191b;font-weight:700}
+main{max-width:1400px;margin:auto;padding:25px 28px 45px}.crumb{color:var(--muted);margin-bottom:8px}.crumb a{color:var(--teal);text-decoration:none}h1{font-size:27px;margin:4px 0}.intro{color:var(--muted);margin:4px 0 20px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:800;margin:4px 0}.teal{color:var(--teal)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.panel{margin-top:16px}.panel h2{font-size:17px;margin:0 0 13px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar input,.toolbar select{background:#091a29;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}.toolbar input{flex:1;min-width:200px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:980px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #1b3549}tr:last-child td{border:0}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.b-complete{background:#173d35;color:#70dfad}.b-progress{background:#153c4a;color:#72dce0}.b-overdue{background:#492b32;color:#ff9a9a}.b-assigned{background:#493c25;color:#ffd18a}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 8px}.empty{text-align:center;padding:24px;color:var(--muted)}.note{font-size:12px;color:var(--muted);margin-top:12px}.detail{display:none;margin-top:14px}.detail.show{display:block}.detailbox{background:#091a29;border:1px solid var(--line);border-radius:9px;padding:15px;white-space:pre-wrap}
+@media(max-width:850px){header{padding:15px 16px}main{padding:20px 15px}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">TES <span>LEARNING</span></div><div class="muted" style="font-size:12px">Manager workspace</div></div><div class="actions"><button onclick="location.href='manager-dashboard.html'">← Dashboard</button><button class="primary" onclick="exportCSV()">Export CSV</button></div></header>
+<main>
+<div class="crumb"><a href="manager-dashboard.html">Manager Dashboard</a> / Assignment History</div>
+<h1>Learning Assignment History</h1>
+<p class="intro">Review historical and current team learning assignments, completion outcomes and recorded assignment details.</p>
+<section class="cards">
+<div class="card"><div class="label">Total assignments</div><div class="value teal" id="total">12</div><div class="muted">Historical sample records</div></div>
+<div class="card"><div class="label">Completed</div><div class="value green" id="completed">5</div><div class="muted">Successfully completed</div></div>
+<div class="card"><div class="label">In progress</div><div class="value amber" id="progress">3</div><div class="muted">Currently being completed</div></div>
+<div class="card"><div class="label">Overdue</div><div class="value red" id="overdue">2</div><div class="muted">Past due and incomplete</div></div>
+</section>
+<section class="panel">
+<h2>Assignment records</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search employee or course…" oninput="render()">
+<select id="team" onchange="render()"><option value="">All teams</option><option>Operations</option><option>Finance</option><option>Technology</option><option>People</option></select>
+<select id="status" onchange="render()"><option value="">All statuses</option><option>Completed</option><option>In progress</option><option>Assigned</option><option>Overdue</option></select>
+<select id="type" onchange="render()"><option value="">All assignment types</option><option>Mandatory</option><option>Required</option><option>Recommended</option></select>
+<select id="period" onchange="render()"><option value="">All dates</option><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option><option value="2026-09">September 2026</option></select>
+<button onclick="resetFilters()">Clear filters</button>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Employee</th><th>Team</th><th>Course</th><th>Assigned date</th><th>Due date</th><th>Completed date</th><th>Type</th><th>Status</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note">History is illustrative. In production, assignment and status events should be retained as an auditable record rather than overwritten.</div>
+</section>
+<section class="panel detail" id="detail"><div class="actions" style="justify-content:space-between;align-items:center"><h2>Assignment detail</h2><button onclick="closeDetail()">Close</button></div><div class="detailbox" id="detailText"></div></section>
+<div class="note">TES Learning · Manager view · Prototype only. No live Supabase records, audit history or access controls are connected.</div>
+</main>
+<script>
+const records=[
+{id:1,employee:"Amira Patel",team:"Finance",course:"Information Security Essentials",assigned:"2026-11-03",due:"2026-12-05",completed:"",type:"Mandatory",status:"In progress",note:"Learner started the course. Progress snapshot: 65%."},
+{id:2,employee:"Amira Patel",team:"Finance",course:"Code of Conduct",assigned:"2026-10-20",due:"2026-11-28",completed:"",type:"Mandatory",status:"Overdue",note:"Past due date; no completion recorded."},
+{id:3,employee:"Thabo Mokoena",team:"Operations",course:"Workplace Health & Safety",assigned:"2026-10-15",due:"2026-11-25",completed:"2026-11-22",type:"Mandatory",status:"Completed",note:"Completed before due date."},
+{id:4,employee:"Lerato Nkosi",team:"Technology",course:"Data Privacy Awareness",assigned:"2026-11-01",due:"2026-11-30",completed:"",type:"Required",status:"Overdue",note:"Past due date; manager follow-up required."},
+{id:5,employee:"David Smith",team:"People",course:"Leadership Foundations",assigned:"2026-11-04",due:"2026-12-08",completed:"",type:"Recommended",status:"In progress",note:"Course in progress; sample progress 50%."},
+{id:6,employee:"Nomsa Dlamini",team:"Operations",course:"Information Security Essentials",assigned:"2026-11-05",due:"2026-12-12",completed:"",type:"Mandatory",status:"Assigned",note:"Assigned; learner has not started."},
+{id:7,employee:"Pieter van der Merwe",team:"Finance",course:"Data Privacy Awareness",assigned:"2026-10-22",due:"2026-11-29",completed:"2026-11-26",type:"Required",status:"Completed",note:"Completed and recorded."},
+{id:8,employee:"Zanele Khumalo",team:"Technology",course:"Project Management Fundamentals",assigned:"2026-11-22",due:"2026-12-22",completed:"",type:"Recommended",status:"Assigned",note:"Assigned for professional development."},
+{id:9,employee:"Michael Brown",team:"People",course:"Code of Conduct",assigned:"2026-10-05",due:"2026-10-31",completed:"2026-10-28",type:"Mandatory",status:"Completed",note:"Completed within the assignment window."},
+{id:10,employee:"Sipho Ndlovu",team:"Operations",course:"Workplace Health & Safety",assigned:"2026-09-10",due:"2026-09-30",completed:"2026-09-27",type:"Mandatory",status:"Completed",note:"Completed within the assignment window."},
+{id:11,employee:"Fatima Khan",team:"Finance",course:"Information Security Essentials",assigned:"2026-11-12",due:"2026-12-15",completed:"",type:"Mandatory",status:"In progress",note:"Learner has started the course."},
+{id:12,employee:"Kagiso Molefe",team:"Technology",course:"Data Privacy Awareness",assigned:"2026-10-14",due:"2026-11-14",completed:"2026-11-12",type:"Required",status:"Completed",note:"Completed before due date."}
+];
+function badge(s){return s==="Completed"?"b-complete":s==="Overdue"?"b-overdue":s==="In progress"?"b-progress":"b-assigned"}
+function render(){
+const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("status").value,ty=document.getElementById("type").value,period=document.getElementById("period").value;
+const rows=records.filter(r=>(!q||(r.employee+" "+r.course).toLowerCase().includes(q))&&(!t||r.team===t)&&(!s||r.status===s)&&(!ty||r.type===ty)&&(!period||r.assigned.startsWith(period)));
+document.getElementById("rows").innerHTML=rows.length?rows.map(r=>`<tr><td><strong>${r.employee}</strong></td><td>${r.team}</td><td>${r.course}</td><td>${r.assigned}</td><td>${r.due}</td><td>${r.completed||"—"}</td><td>${r.type}</td><td><span class="badge ${badge(r.status)}">${r.status}</span></td><td><button onclick="view(${r.id})">View</button></td></tr>`).join(""):'<tr><td colspan="9" class="empty">No assignment history matches these filters.</td></tr>';
+document.getElementById("total").textContent=records.length;
+document.getElementById("completed").textContent=records.filter(r=>r.status==="Completed").length;
+document.getElementById("progress").textContent=records.filter(r=>r.status==="In progress").length;
+document.getElementById("overdue").textContent=records.filter(r=>r.status==="Overdue").length;
+}
+function view(id){const r=records.find(x=>x.id===id);document.getElementById("detailText").textContent=`Employee: ${r.employee}\nTeam: ${r.team}\nCourse: ${r.course}\nAssignment date: ${r.assigned}\nDue date: ${r.due}\nCompletion date: ${r.completed||"Not completed"}\nAssignment type: ${r.type}\nCurrent status: ${r.status}\n\nRecord notes:\n${r.note}`;document.getElementById("detail").classList.add("show");document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeDetail(){document.getElementById("detail").classList.remove("show")}
+function resetFilters(){["search","team","status","type","period"].forEach(id=>document.getElementById(id).value="");render()}
+function exportCSV(){const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("team").value,s=document.getElementById("status").value,ty=document.getElementById("type").value,period=document.getElementById("period").value;const rows=records.filter(r=>(!q||(r.employee+" "+r.course).toLowerCase().includes(q))&&(!t||r.team===t)&&(!s||r.status===s)&&(!ty||r.type===ty)&&(!period||r.assigned.startsWith(period)));const csv=[["Employee","Team","Course","Assigned date","Due date","Completed date","Type","Status","Notes"],...rows.map(r=>[r.employee,r.team,r.course,r.assigned,r.due,r.completed,r.type,r.status,r.note])].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="TES_Learning_Assignment_History.csv";a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body></html>
