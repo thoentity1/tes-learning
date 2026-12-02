@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TES Learning | Learning Path Management</title>
+<style>
+:root{--bg:#081522;--panel:#102235;--panel2:#142b40;--line:#244258;--text:#eaf3f8;--muted:#9bb0bf;--teal:#20c6bd;--teal2:#0f9e9a;--gold:#e9bd65;--red:#f07878;--green:#63d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.shell{display:flex;min-height:100vh}.sidebar{width:245px;background:#07111c;border-right:1px solid var(--line);padding:25px 16px;flex-shrink:0}
+.brand{font-size:21px;font-weight:800;letter-spacing:.4px;margin:0 10px 5px}.brand span{color:var(--teal)}.subbrand{color:var(--muted);font-size:11px;letter-spacing:1.4px;margin:0 10px 30px;text-transform:uppercase}
+.navlabel{color:#6f8798;font-size:10px;letter-spacing:1.5px;margin:22px 10px 8px;text-transform:uppercase}.nav a{display:block;padding:10px 12px;color:#b8c9d5;text-decoration:none;border-radius:8px;margin:3px 0}.nav a.active,.nav a:hover{background:#123044;color:#fff}.nav a.active{border-left:3px solid var(--teal)}
+.main{flex:1;min-width:0;padding:28px 34px 50px;max-width:1600px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:25px}.crumb{color:var(--muted);font-size:12px}.user{display:flex;align-items:center;gap:10px;color:#c8d7e1}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#164c5b;color:#8ff4e9;font-weight:700}
+h1{font-size:27px;margin:6px 0 5px}.intro{color:var(--muted);margin:0}.headingrow{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#142a3d;color:var(--text);padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}.btn.primary{background:var(--teal2);border-color:var(--teal2);color:#041b20}.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}.stat small{color:var(--teal);font-size:11px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.search{flex:1;min-width:210px}.search input,select,input,textarea{background:#091a29;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px 11px;font:inherit;width:100%}.toolbar select{width:auto;min-width:145px}
+.card{overflow:hidden}.cardhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.cardhead h2{font-size:16px;margin:0}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #1c374b;vertical-align:middle}th{font-size:11px;color:#8fa8b8;text-transform:uppercase;letter-spacing:.8px;background:#0c1d2d}td{font-size:13px}tr:last-child td{border-bottom:0}.pathname{font-weight:700;color:#eaf5fa}.sub{font-size:11px;color:var(--muted);margin-top:3px}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}.published{background:#123d38;color:#72e0b6}.draft{background:#45391e;color:#f2ce7a}.archived{background:#303a45;color:#b4c1cb}.mandatory{background:#4a292d;color:#ffaaaa}.optional{background:#173747;color:#8fdde8}.rowactions{display:flex;gap:7px}.linkbtn{background:none;border:0;color:var(--teal);cursor:pointer;padding:4px;font:inherit}
+.progress{height:6px;width:100px;background:#263d4e;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);border-radius:8px}.tablefoot{padding:13px 17px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:18px}.pad{padding:18px}.pad h3{margin:0 0 12px;font-size:15px}.milestone{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #1d394d}.milestone:last-child{border:0}.dot{width:27px;height:27px;border-radius:7px;background:#16414d;color:#70e7df;display:grid;place-items:center;font-size:11px;font-weight:700}.milestone strong{font-size:12px}.milestone small{display:block;color:var(--muted);font-size:11px}.note{color:var(--muted);font-size:12px;line-height:1.6}
+.modalback{position:fixed;inset:0;background:#020912c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#102235;border:1px solid #31516a;border-radius:14px;padding:22px;box-shadow:0 20px 70px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{margin:0;font-size:19px}.close{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:#a9bfcd;font-size:11px;margin:0 0 6px}.field.full{grid-column:1/-1}.checks{display:flex;gap:18px;flex-wrap:wrap;color:#c5d4de;font-size:12px}.checks label{display:flex;align-items:center;gap:6px}.checks input{width:auto}.milestone-editor{display:grid;grid-template-columns:1fr 130px 85px;gap:8px;margin:8px 0}.modalfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+@media(max-width:950px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.main{padding:22px}}
+@media(max-width:650px){.sidebar{display:none}.main{padding:18px 13px}.headingrow{display:block}.actions{margin-top:15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.tablewrap{overflow-x:auto}table{min-width:850px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">TES <span>Learning</span></div><div class="subbrand">Digital learning platform</div>
+  <nav class="nav">
+    <div class="navlabel">Workspace</div>
+    <a href="admin.html">Overview</a><a href="learning-admin-courses.html">Course management</a><a href="learning-admin-learners.html">Learner management</a><a href="learning-admin-assignments.html">Assignments</a><a href="learning-admin-mandatory-programmes.html">Mandatory programmes</a>
+    <div class="navlabel">Learning design</div>
+    <a href="learning-admin-content-library.html">Content library</a><a href="learning-admin-assessment-builder.html">Assessment builder</a><a class="active" href="learning-admin-learning-paths.html">Learning paths</a><a href="learning-admin-skills-management.html">Skills management</a><a href="learning-admin-certificates.html">Certificates</a>
+    <div class="navlabel">Administration</div>
+    <a href="learning-admin-reports.html">Reports & analytics</a><a href="learning-admin-notifications.html">Notifications</a><a href="learning-admin-roles-permissions.html">Roles & permissions</a><a href="learning-admin-organisational-structure.html">Organisation structure</a><a href="learning-admin-user-management.html">User management</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top"><div class="crumb">TES Learning / Administration / Learning paths</div><div class="user"><div class="avatar">AD</div><div><strong>Learning Administrator</strong><div class="sub">TES Digital Hub</div></div></div></div>
+  <div class="headingrow"><div><h1>Learning path management</h1><p class="intro">Design structured development journeys that connect courses, assessments and skills milestones.</p></div><div class="actions"><button class="btn" onclick="exportPaths()">Export list</button><button class="btn primary" onclick="openModal()">＋ Create learning path</button></div></div>
+  <section class="stats">
+    <div class="stat"><div class="label">Total learning paths</div><strong id="total">12</strong><small>Across the organisation</small></div>
+    <div class="stat"><div class="label">Published</div><strong id="publishedCount">8</strong><small>Available for assignment</small></div>
+    <div class="stat"><div class="label">Learners enrolled</div><strong>486</strong><small>Illustrative enrolment data</small></div>
+    <div class="stat"><div class="label">Average completion</div><strong>68%</strong><small>Across published paths</small></div>
+  </section>
+  <div class="toolbar">
+    <div class="search"><input id="search" placeholder="Search learning paths..." oninput="render()"></div>
+    <select id="statusFilter" onchange="render()"><option value="">All statuses</option><option>Published</option><option>Draft</option><option>Archived</option></select>
+    <select id="typeFilter" onchange="render()"><option value="">All requirements</option><option>Mandatory</option><option>Optional</option></select>
+    <select id="audienceFilter" onchange="render()"><option value="">All audiences</option><option>All employees</option><option>Managers</option><option>New employees</option><option>Technical teams</option></select>
+  </div>
+  <section class="card">
+    <div class="cardhead"><h2>Learning path catalogue</h2><span class="muted" id="resultCount">5 pathways shown</span></div>
+    <div class="tablewrap"><table><thead><tr><th>Learning path</th><th>Target audience</th><th>Milestones</th><th>Duration</th><th>Requirement</th><th>Status</th><th>Enrolled</th><th>Actions</th></tr></thead><tbody id="pathRows"></tbody></table></div>
+    <div class="tablefoot">Pathway enrolment and completion figures are sample prototype data.</div>
+  </section>
+  <div class="lower">
+    <section class="card pad"><h3>Pathway structure preview</h3><p class="note">A learning path can contain ordered courses, assessments and skills checkpoints. Administrators can decide whether learners must complete milestones in sequence.</p>
+      <div class="milestone"><div class="dot">01</div><div><strong>Course: Welcome to the organisation</strong><small>Course milestone · Required</small></div></div>
+      <div class="milestone"><div class="dot">02</div><div><strong>Course: Information security essentials</strong><small>Course milestone · Required</small></div></div>
+      <div class="milestone"><div class="dot">03</div><div><strong>Assessment: Knowledge check</strong><small>Assessment milestone · Pass mark 80%</small></div></div>
+      <div class="milestone"><div class="dot">04</div><div><strong>Skills checkpoint: Workplace readiness</strong><small>Skills milestone · Manager validation</small></div></div>
+    </section>
+    <section class="card pad"><h3>Pathway design guidance</h3><p class="note">Use learning paths to organise development into clear stages. Define the intended audience, estimated duration, completion window and any prerequisites before publishing.</p><p class="note">Mandatory pathways can be assigned to departments or job roles through the assignment workflow. Optional pathways can be made available for self-enrolment.</p><p class="note">Before publishing, confirm that every course and assessment milestone exists in the TES Learning catalogue.</p></section>
+  </div>
+</main>
+</div>
+<div class="modalback" id="modal"><div class="modal">
+  <div class="modalhead"><h2 id="modalTitle">Create learning path</h2><button class="close" onclick="closeModal()">×</button></div>
+  <form id="pathForm" onsubmit="savePath(event)">
+    <div class="formgrid">
+      <div class="field full"><label>Learning path name *</label><input id="name" required placeholder="e.g. Emerging Leaders Development"></div>
+      <div class="field"><label>Target audience *</label><select id="audience" required><option value="">Select audience</option><option>All employees</option><option>Managers</option><option>New employees</option><option>Technical teams</option></select></div>
+      <div class="field"><label>Requirement type</label><select id="requirement"><option>Optional</option><option>Mandatory</option></select></div>
+      <div class="field"><label>Estimated duration</label><input id="duration" placeholder="e.g. 6 weeks"></div>
+      <div class="field"><label>Completion timeframe</label><input id="timeframe" placeholder="e.g. Complete within 90 days"></div>
+      <div class="field"><label>Path status</label><select id="status"><option>Draft</option><option>Published</option><option>Archived</option></select></div>
+      <div class="field"><label>Learning sequence</label><select id="sequence"><option>Sequential — complete in order</option><option>Flexible — any order</option></select></div>
+      <div class="field full"><label>Description</label><textarea id="description" rows="3" placeholder="Describe the purpose and expected outcome of this pathway"></textarea></div>
+      <div class="field full"><label>Milestones (add the course, assessment or skill checkpoint names)</label><div id="milestones"><div class="milestone-editor"><input placeholder="Milestone name"><select><option>Course</option><option>Assessment</option><option>Skills checkpoint</option></select><select><option>Required</option><option>Optional</option></select></div></div><button type="button" class="btn" onclick="addMilestone()">＋ Add milestone</button></div>
+    </div>
+    <div class="modalfoot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="submit" class="btn primary">Save learning path</button></div>
+  </form>
+</div></div>
+<script>
+let paths=[
+{id:1,name:"New Employee Onboarding",audience:"New employees",milestones:6,duration:"2 weeks",requirement:"Mandatory",status:"Published",enrolled:124,desc:"Structured introduction to the organisation."},
+{id:2,name:"Emerging Leaders Programme",audience:"Managers",milestones:8,duration:"12 weeks",requirement:"Optional",status:"Published",enrolled:76,desc:"Build foundational people leadership capability."},
+{id:3,name:"Project Management Development",audience:"All employees",milestones:7,duration:"10 weeks",requirement:"Optional",status:"Published",enrolled:93,desc:"Develop project delivery and governance skills."},
+{id:4,name:"Data Analyst Development",audience:"Technical teams",milestones:9,duration:"16 weeks",requirement:"Optional",status:"Draft",enrolled:0,desc:"Build data analysis capability."},
+{id:5,name:"Compliance Essentials",audience:"All employees",milestones:5,duration:"30 days",requirement:"Mandatory",status:"Published",enrolled:193,desc:"Core compliance and policy learning."}
+];
+let editingId=null;
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),s=document.getElementById('statusFilter').value,t=document.getElementById('typeFilter').value,a=document.getElementById('audienceFilter').value;
+ const filtered=paths.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q)&&(!s||p.status===s)&&(!t||p.requirement===t)&&(!a||p.audience===a));
+ document.getElementById('pathRows').innerHTML=filtered.map(p=>`<tr><td><div class="pathname">${esc(p.name)}</div><div class="sub">${esc(p.desc||"")}</div></td><td>${esc(p.audience)}</td><td>${p.milestones}</td><td>${esc(p.duration||"—")}</td><td><span class="badge ${p.requirement==="Mandatory"?"mandatory":"optional"}">${p.requirement}</span></td><td><span class="badge ${p.status.toLowerCase()}">${p.status}</span></td><td>${p.enrolled}</td><td><div class="rowactions"><button class="linkbtn" onclick="editPath(${p.id})">Edit</button><button class="linkbtn" onclick="toggleStatus(${p.id})">${p.status==="Published"?"Unpublish":"Publish"}</button></div></td></tr>`).join('')||'<tr><td colspan="8" class="muted">No learning paths match your filters.</td></tr>';
+ document.getElementById('resultCount').textContent=filtered.length+" pathways shown";
+ document.getElementById('total').textContent=paths.length;
+ document.getElementById('publishedCount').textContent=paths.filter(p=>p.status==="Published").length;
+}
+function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(){editingId=null;document.getElementById('pathForm').reset();document.getElementById('milestones').innerHTML='<div class="milestone-editor"><input placeholder="Milestone name"><select><option>Course</option><option>Assessment</option><option>Skills checkpoint</option></select><select><option>Required</option><option>Optional</option></select></div>';document.getElementById('modalTitle').textContent="Create learning path";document.getElementById('modal').style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';}
+function addMilestone(){const d=document.createElement('div');d.className='milestone-editor';d.innerHTML='<input placeholder="Milestone name"><select><option>Course</option><option>Assessment</option><option>Skills checkpoint</option></select><select><option>Required</option><option>Optional</option></select>';document.getElementById('milestones').appendChild(d);}
+function savePath(e){e.preventDefault();const ms=[...document.querySelectorAll('#milestones .milestone-editor')].filter(x=>x.querySelector('input').value.trim()).length;const p={id:editingId||Date.now(),name:document.getElementById('name').value.trim(),audience:document.getElementById('audience').value,requirement:document.getElementById('requirement').value,duration:document.getElementById('duration').value||"Not set",timeframe:document.getElementById('timeframe').value,status:document.getElementById('status').value,desc:document.getElementById('description').value,milestones:ms,enrolled:0};if(editingId){paths=paths.map(x=>x.id===editingId?p:x)}else paths.unshift(p);render();closeModal();}
+function editPath(id){const p=paths.find(x=>x.id===id);editingId=id;openModal();document.getElementById('modalTitle').textContent="Edit learning path";['name','audience','requirement','duration','status','description'].forEach(k=>{const el=document.getElementById(k);if(el)el.value=p[k]||""});}
+function toggleStatus(id){const p=paths.find(x=>x.id===id);p.status=p.status==="Published"?"Draft":"Published";render();}
+function exportPaths(){const rows=[["Name","Audience","Milestones","Duration","Requirement","Status","Enrolled"],...paths.map(p=>[p.name,p.audience,p.milestones,p.duration,p.requirement,p.status,p.enrolled])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='TES_Learning_Paths.csv';a.click();URL.revokeObjectURL(a.href);}
+render();
+</script>
+</body></html>
