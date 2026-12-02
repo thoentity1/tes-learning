@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TES Learning | Administration</title>
+<style>
+:root{--navy:#071827;--navy2:#0d2639;--panel:#102d42;--panel2:#14364d;--teal:#18c6bd;--teal2:#72e1d8;--text:#eef7fb;--muted:#9db2c1;--line:rgba(157,190,207,.16);--red:#ff7d83;--amber:#f3c66b;--green:#68d6a2}
+*{box-sizing:border-box}body{margin:0;background:#081b2a;color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:250px;background:#061522;border-right:1px solid var(--line);padding:25px 16px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.brandmark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#087e91);display:grid;place-items:center;color:#06202b;font-weight:900;font-size:18px}.brand strong{display:block;font-size:17px;letter-spacing:.4px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.5px}.navlabel{color:#6f899a;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:15px 12px 7px}.nav a{display:flex;align-items:center;gap:12px;color:#b5c8d4;text-decoration:none;padding:11px 12px;border-radius:9px;margin:3px 0;font-size:13px}.nav a:hover,.nav a.active{background:rgba(24,198,189,.12);color:#fff}.nav a.active{border-left:3px solid var(--teal)}.nav .ico{width:19px;text-align:center;color:var(--teal2)}.sidefoot{position:sticky;top:90vh;margin-top:40px;padding:14px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.main{flex:1;min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(6,21,34,.75)}.crumb{color:var(--muted);font-size:13px}.crumb b{color:#fff}.user{display:flex;align-items:center;gap:10px;font-size:13px}.avatar{width:35px;height:35px;border-radius:50%;background:#1b5364;color:#bff8f1;display:grid;place-items:center;font-weight:700}.content{padding:30px 34px 50px;max-width:1500px;margin:auto}.eyebrow{color:var(--teal2);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}h1{font-size:29px;margin:5px 0 4px}h2{font-size:17px;margin:0}.sub{color:var(--muted);margin:0 0 24px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#15364b;color:#eaf7fa;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700}.btn.primary{background:var(--teal);border-color:var(--teal);color:#05202a}.btn:hover{filter:brightness(1.1)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:23px 0}.stat,.card{background:linear-gradient(145deg,#102d42,#0d2639);border:1px solid var(--line);border-radius:13px}.stat{padding:17px 19px}.stat .label{color:var(--muted);font-size:12px}.stat .num{font-size:27px;font-weight:800;margin:4px 0}.stat .hint{font-size:11px;color:var(--teal2)}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:17px}.card{padding:20px;margin-bottom:17px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.cardhead p{color:var(--muted);font-size:12px;margin:3px 0 0}.pill{display:inline-flex;padding:4px 9px;border-radius:30px;font-size:10px;font-weight:800;background:rgba(24,198,189,.12);color:var(--teal2)}.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.quick{padding:15px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);text-align:left;color:var(--text)}.quick:hover{border-color:var(--teal)}.quick .qico{font-size:20px}.quick strong{display:block;margin:7px 0 2px;font-size:13px}.quick small{color:var(--muted);font-size:11px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;color:#91a9b8;font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}td strong{font-size:12px}.status{font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px}.live{background:rgba(104,214,162,.13);color:var(--green)}.draft{background:rgba(243,198,107,.13);color:var(--amber)}.review{background:rgba(114,174,255,.13);color:#9dc7ff}.bar{height:6px;border-radius:10px;background:#254154;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;background:var(--teal);border-radius:10px}.activity{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:6px;flex-shrink:0}.activity strong{font-size:12px}.activity small{display:block;color:var(--muted);font-size:11px}.notice{padding:13px;border-radius:9px;background:rgba(24,198,189,.08);border:1px solid rgba(24,198,189,.2);color:#bfece9;font-size:12px}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:5;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{width:min(540px,100%);background:#102d42;border:1px solid var(--line);border-radius:14px;padding:23px}.dialog h2{margin-bottom:14px}.formrow{margin:12px 0}.formrow label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.formrow input,.formrow select,.formrow textarea{width:100%;padding:10px;border-radius:7px;border:1px solid var(--line);background:#081d2c;color:#fff}.formrow textarea{min-height:75px}.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.toast{position:fixed;right:22px;bottom:22px;background:#143e4a;border:1px solid var(--teal);color:#eafffd;padding:12px 17px;border-radius:9px;display:none;z-index:8;font-size:12px}.toast.show{display:block}
+@media(max-width:950px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:650px){.shell{display:block}.sidebar{width:100%;padding:12px}.brand{padding:0 8px 12px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav a{white-space:nowrap;padding:9px}.topbar{height:55px;padding:0 16px}.content{padding:22px 15px}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:22px}h1{font-size:24px}.quickgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">TES</div><div><strong>TES LEARNING</strong><small>ADMINISTRATION</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+    <a href="index.html"><span class="ico">⌂</span>Learning Home</a>
+    <a href="course.html"><span class="ico">▤</span>Course Catalogue</a>
+    <a href="my-learning.html"><span class="ico">▣</span>My Learning</a>
+    <a href="mandatory-training.html"><span class="ico">◆</span>Mandatory Training</a>
+    <a href="training-records.html"><span class="ico">▥</span>Training Records</a>
+  </nav>
+  <div class="navlabel">PEOPLE DEVELOPMENT</div>
+  <nav class="nav">
+    <a href="employee-profile.html"><span class="ico">◉</span>Employee Profiles</a>
+    <a href="skills.html"><span class="ico">◇</span>Skills Management</a>
+    <a href="skills-comparison.html"><span class="ico">⇄</span>Skills Comparison</a>
+    <a href="feedback.html"><span class="ico">✉</span>Feedback</a>
+  </nav>
+  <div class="navlabel">ADMINISTRATION</div>
+  <nav class="nav">
+    <a class="active" href="admin.html"><span class="ico">⚙</span>Admin Overview</a>
+    <a href="#courses"><span class="ico">▤</span>Course Management</a>
+    <a href="#assignments"><span class="ico">✓</span>Training Assignments</a>
+    <a href="#reports"><span class="ico">▦</span>Reports & Analytics</a>
+    <a href="#settings"><span class="ico">⚑</span>System Settings</a>
+  </nav>
+  <div class="sidefoot">TES Digital Hub · Learning Management<br>Prototype interface · v0.1</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">TES Digital Hub&nbsp; / &nbsp;<b>TES Learning Administration</b></div><div class="user"><div class="avatar">TA</div><span>Training Administrator</span></div></header>
+<section class="content">
+  <div class="eyebrow">Learning operations</div>
+  <h1>Administration Overview</h1>
+  <p class="sub">Manage learning content, employees, training assignments and organisational compliance.</p>
+  <div class="actions">
+    <button class="btn primary" onclick="openModal('courseModal')">＋ Create Course</button>
+    <button class="btn" onclick="openModal('assignModal')">＋ Assign Training</button>
+    <button class="btn" onclick="toast('Report export will be enabled with live reporting data.')">Export Report</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="label">Active Learners</div><div class="num">248</div><div class="hint">Across all departments</div></div>
+    <div class="stat"><div class="label">Published Courses</div><div class="num">36</div><div class="hint">Available in catalogue</div></div>
+    <div class="stat"><div class="label">Training Completion</div><div class="num">84.6%</div><div class="hint">Current reporting period</div></div>
+    <div class="stat"><div class="label">Overdue Assignments</div><div class="num">19</div><div class="hint" style="color:var(--amber)">Requires follow-up</div></div>
+  </div>
+  <div class="grid">
+    <div>
+      <section class="card" id="courses">
+        <div class="cardhead"><div><h2>Course Management</h2><p>Create, review and publish learning content.</p></div><span class="pill">CONTENT</span></div>
+        <div class="quickgrid">
+          <button class="quick" onclick="openModal('courseModal')"><span class="qico">＋</span><strong>Create a Course</strong><small>Build a course with modules and learning outcomes.</small></button>
+          <button class="quick" onclick="toast('Course library will connect to the content repository.')"><span class="qico">▤</span><strong>Manage Catalogue</strong><small>Review published, draft and archived courses.</small></button>
+          <button class="quick" onclick="toast('Assessment authoring will be available in the assessment module.')"><span class="qico">☑</span><strong>Assessment Builder</strong><small>Create quizzes, question banks and pass rules.</small></button>
+          <button class="quick" onclick="toast('Learning package upload will be enabled in a later integration phase.')"><span class="qico">⇧</span><strong>Upload Learning Content</strong><small>Add videos, documents and learning packages.</small></button>
+        </div>
+      </section>
+      <section class="card" id="assignments">
+        <div class="cardhead"><div><h2>Training Assignments</h2><p>Monitor mandatory and development training.</p></div><button class="btn" onclick="openModal('assignModal')">Assign Training</button></div>
+        <div class="tablewrap"><table><thead><tr><th>Training Programme</th><th>Audience</th><th>Completion</th><th>Due</th><th>Status</th></tr></thead><tbody>
+          <tr><td><strong>Health & Safety Awareness</strong></td><td>All employees</td><td>92%<div class="bar"><span style="width:92%"></span></div></td><td>31 Dec 2026</td><td><span class="status live">Active</span></td></tr>
+          <tr><td><strong>Information Security</strong></td><td>All employees</td><td>78%<div class="bar"><span style="width:78%"></span></div></td><td>15 Dec 2026</td><td><span class="status live">Active</span></td></tr>
+          <tr><td><strong>Leadership Essentials</strong></td><td>People managers</td><td>64%<div class="bar"><span style="width:64%"></span></div></td><td>20 Jan 2027</td><td><span class="status review">In progress</span></td></tr>
+          <tr><td><strong>Code of Conduct</strong></td><td>All employees</td><td>100%<div class="bar"><span style="width:100%"></span></div></td><td>30 Nov 2026</td><td><span class="status draft">Review</span></td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="card" id="reports">
+        <div class="cardhead"><div><h2>Learning Performance</h2><p>Illustrative completion by programme.</p></div><span class="pill">REPORTING</span></div>
+        <div class="tablewrap"><table><thead><tr><th>Programme</th><th>Assigned</th><th>Completed</th><th>Outstanding</th><th>Rate</th></tr></thead><tbody>
+          <tr><td>Compliance & Safety</td><td>248</td><td>228</td><td>20</td><td>91.9%</td></tr>
+          <tr><td>Digital Skills</td><td>120</td><td>96</td><td>24</td><td>80.0%</td></tr>
+          <tr><td>Leadership Academy</td><td>42</td><td>27</td><td>15</td><td>64.3%</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+    <div>
+      <section class="card">
+        <div class="cardhead"><div><h2>Administration Tools</h2><p>Common learning operations.</p></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>Learner Management</strong><small>Manage employee access, roles and learning profiles.</small><button class="btn" style="margin-top:8px" onclick="toast('Learner management will connect to the employee directory.')">Manage Learners</button></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>Certificates</strong><small>Configure templates and verify issued certificates.</small><button class="btn" style="margin-top:8px" onclick="toast('Certificate administration is planned for the next build.')">Manage Certificates</button></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>Learning Categories</strong><small>Organise catalogue courses into learning pathways.</small><button class="btn" style="margin-top:8px" onclick="toast('Category management will be enabled with the live catalogue.')">Manage Categories</button></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>Notifications</strong><small>Configure reminders for upcoming and overdue learning.</small><button class="btn" style="margin-top:8px" onclick="toast('Notification rules will be configured in system settings.')">Notification Rules</button></div></div>
+      </section>
+      <section class="card">
+        <div class="cardhead"><div><h2>Recent Activity</h2><p>Latest administrative events.</p></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>New course draft created</strong><small>Introduction to Data Privacy · Today</small></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>Mandatory programme updated</strong><small>Health & Safety Awareness · Yesterday</small></div></div>
+        <div class="activity"><div class="dot"></div><div><strong>Training report reviewed</strong><small>Monthly compliance report · 30 Nov 2026</small></div></div>
+        <div class="notice" style="margin-top:15px">The figures and activity shown here are demonstration data. Live metrics will be supplied by the TES Learning database after integration.</div>
+      </section>
+      <section class="card" id="settings">
+        <div class="cardhead"><div><h2>System Settings</h2><p>Configure your learning environment.</p></div></div>
+        <button class="btn" style="width:100%;text-align:left;margin-bottom:8px" onclick="toast('Organisation settings will be available after authentication and database setup.')">Organisation & Branding　›</button>
+        <button class="btn" style="width:100%;text-align:left;margin-bottom:8px" onclick="toast('Role permissions will be configured through Supabase RLS.')">Roles & Permissions　›</button>
+        <button class="btn" style="width:100%;text-align:left" onclick="toast('Learning policies will be configured in a later release.')">Learning Policies　›</button>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div class="modal" id="courseModal"><div class="dialog"><h2>Create Course</h2><div class="formrow"><label>Course title</label><input id="courseTitle" placeholder="e.g. Introduction to Data Privacy"></div><div class="formrow"><label>Learning category</label><select><option>Compliance & Safety</option><option>Power Skills</option><option>Leadership Academy</option><option>Technical Skills</option><option>Enterprise Critical Skills</option></select></div><div class="formrow"><label>Course summary</label><textarea placeholder="Describe the purpose and learning outcomes"></textarea></div><div class="dialogfoot"><button class="btn" onclick="closeModal('courseModal')">Cancel</button><button class="btn primary" onclick="toast('Course draft captured in this prototype. Database saving is not connected yet.');closeModal('courseModal')">Save Draft</button></div></div></div>
+<div class="modal" id="assignModal"><div class="dialog"><h2>Assign Training</h2><div class="formrow"><label>Training course</label><select><option>Health & Safety Awareness</option><option>Information Security</option><option>Leadership Essentials</option><option>Code of Conduct</option></select></div><div class="formrow"><label>Assign to</label><select><option>All employees</option><option>Selected department</option><option>People managers</option><option>Individual learner</option></select></div><div class="formrow"><label>Completion due date</label><input type="date"></div><div class="dialogfoot"><button class="btn" onclick="closeModal('assignModal')">Cancel</button><button class="btn primary" onclick="toast('Assignment details captured in this prototype. Live assignment processing is not connected yet.');closeModal('assignModal')">Create Assignment</button></div></div></div>
+<div class="toast" id="toastBox"></div>
+<script>
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function toast(message){const box=document.getElementById('toastBox');box.textContent=message;box.classList.add('show');setTimeout(()=>box.classList.remove('show'),3200)}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+</script>
+</body>
+</html>
