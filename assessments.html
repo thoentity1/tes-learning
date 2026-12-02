@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TES Learning | Assessments</title>
+<style>
+:root{--navy:#071827;--panel:#102d42;--panel2:#14364d;--teal:#18c6bd;--teal2:#72e1d8;--text:#eef7fb;--muted:#9db2c1;--line:rgba(157,190,207,.16);--green:#68d6a2;--amber:#f3c66b;--red:#ff858b}
+*{box-sizing:border-box}body{margin:0;background:#081b2a;color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{display:flex;min-height:100vh}.side{width:245px;background:#061522;border-right:1px solid var(--line);padding:24px 15px;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 25px}.logo{width:41px;height:41px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#087e91);display:grid;place-items:center;color:#05202a;font-weight:900}.brand b{display:block;font-size:16px}.brand small{font-size:10px;color:var(--muted);letter-spacing:1.5px}.label{font-size:10px;color:#6f899a;letter-spacing:1.5px;font-weight:800;padding:13px 11px 6px}.nav a{display:block;padding:10px 12px;margin:3px 0;border-radius:8px;color:#b7cbd6;text-decoration:none;font-size:13px}.nav a:hover,.nav a.active{background:rgba(24,198,189,.12);color:white}.nav a.active{border-left:3px solid var(--teal)}.main{flex:1;min-width:0}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{color:var(--muted);font-size:13px}.crumb b{color:white}.user{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#1b5364;display:grid;place-items:center;color:#c8fff7;font-weight:800}.content{max-width:1450px;margin:auto;padding:29px 32px 50px}.eyebrow{font-size:10px;color:var(--teal2);font-weight:800;letter-spacing:1.8px;text-transform:uppercase}h1{font-size:28px;margin:5px 0}h2{font-size:17px;margin:0}.sub{color:var(--muted);margin:0 0 23px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#15364b;color:#eaf7fa;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700}.btn.primary{background:var(--teal);border-color:var(--teal);color:#05202a}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat,.card{background:linear-gradient(145deg,#102d42,#0d2639);border:1px solid var(--line);border-radius:13px}.stat{padding:16px 18px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:26px;margin:4px 0}.stat em{font-style:normal;color:var(--teal2);font-size:11px}.card{padding:19px;margin-bottom:17px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.cardhead p{margin:3px 0 0;color:var(--muted);font-size:11px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.filters input,.filters select,.field input,.field select,.field textarea{background:#081d2c;border:1px solid var(--line);border-radius:7px;padding:9px 11px;color:#fff;font-size:12px}.filters input{min-width:220px;flex:1}.filters select{min-width:145px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th{text-align:left;padding:10px;color:#8fa8b8;font-size:10px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}td strong{font-size:12px}.muted{color:var(--muted)}.tag{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}.published{background:rgba(104,214,162,.13);color:var(--green)}.draft{background:rgba(243,198,107,.13);color:var(--amber)}.review{background:rgba(114,174,255,.13);color:#9dc7ff}.actions{display:flex;gap:6px}.mini{padding:6px 9px;font-size:10px}.progress{height:5px;background:#254154;border-radius:8px;margin-top:5px}.progress span{height:100%;display:block;background:var(--teal);border-radius:8px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.builder{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:72px}.checkrow{display:flex;gap:8px;align-items:center;color:#c4d5de;font-size:12px;margin:10px 0}.callout{border:1px solid rgba(24,198,189,.22);background:rgba(24,198,189,.07);padding:13px;border-radius:9px;color:#c2eeeb;font-size:11px}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(680px,100%);max-height:90vh;overflow:auto;background:#102d42;border:1px solid var(--line);border-radius:14px;padding:22px}.dialog h2{margin-bottom:15px}.question{padding:13px;border:1px solid var(--line);border-radius:9px;margin:10px 0;background:rgba(255,255,255,.02)}.question strong{font-size:12px}.question label{display:block;font-size:12px;color:#c6d8e1;margin:7px 0}.dialogfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.toast{display:none;position:fixed;bottom:20px;right:20px;background:#143e4a;border:1px solid var(--teal);padding:12px 16px;border-radius:9px;z-index:9;font-size:12px}.toast.show{display:block}
+@media(max-width:900px){.side{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:620px){.layout{display:block}.side{width:100%;padding:12px}.brand{padding:0 8px 10px}.nav{display:flex;overflow:auto;gap:4px}.label{display:none}.nav a{white-space:nowrap;padding:8px}.top{height:55px;padding:0 14px}.content{padding:22px 14px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}h1{font-size:24px}.builder{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+ <div class="brand"><div class="logo">TES</div><div><b>TES LEARNING</b><small>ASSESSMENTS</small></div></div>
+ <div class="label">LEARNING</div><nav class="nav">
+ <a href="index.html">Learning Home</a><a href="course.html">Course Catalogue</a><a href="my-learning.html">My Learning</a><a href="mandatory-training.html">Mandatory Training</a><a href="training-records.html">Training Records</a>
+ </nav><div class="label">DEVELOPMENT</div><nav class="nav">
+ <a href="skills.html">Skills Profile</a><a href="feedback.html">Feedback</a>
+ </nav><div class="label">ADMINISTRATION</div><nav class="nav">
+ <a href="admin.html">Admin Overview</a><a class="active" href="assessments.html">Assessments</a>
+ </nav>
+</aside>
+<main class="main">
+<header class="top"><div class="crumb">TES Digital Hub / <b>Assessments</b></div><div class="user"><div class="avatar">TA</div>Training Administrator</div></header>
+<section class="content">
+<div class="eyebrow">Knowledge verification</div>
+<div class="row"><div><h1>Assessment Management</h1><p class="sub">Build question banks, configure assessment rules and review learner results.</p></div><button class="btn primary" onclick="openModal()">＋ Create Assessment</button></div>
+<div class="stats">
+ <div class="stat"><small>Assessments</small><strong>24</strong><em>Across all courses</em></div>
+ <div class="stat"><small>Published</small><strong>18</strong><em>Available to learners</em></div>
+ <div class="stat"><small>Attempts this month</small><strong>386</strong><em>Illustrative activity</em></div>
+ <div class="stat"><small>Average pass rate</small><strong>87.2%</strong><em>Current reporting period</em></div>
+</div>
+<section class="card">
+ <div class="cardhead"><div><h2>Assessment Library</h2><p>Manage pre-assessments, knowledge checks and final evaluations.</p></div><span class="tag published">QUESTION BANK ENABLED IN DESIGN</span></div>
+ <div class="filters"><input id="search" placeholder="Search assessments..." oninput="filterRows()"><select id="type" onchange="filterRows()"><option value="">All assessment types</option><option>Pre-assessment</option><option>Knowledge check</option><option>Final assessment</option></select><select id="status" onchange="filterRows()"><option value="">All statuses</option><option>Published</option><option>Draft</option><option>Under Review</option></select></div>
+ <div class="tablewrap"><table id="assessmentTable"><thead><tr><th>Assessment</th><th>Type</th><th>Questions</th><th>Pass Mark</th><th>Attempts</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+ <tr data-type="Final assessment" data-status="Published"><td><strong>Occupational Health & Safety – SA</strong><br><span class="muted">OHS awareness programme</span></td><td>Final assessment</td><td>10</td><td>80%</td><td>2</td><td><span class="tag published">Published</span></td><td><button class="btn mini" onclick="preview('Occupational Health & Safety – SA')">Preview</button></td></tr>
+ <tr data-type="Pre-assessment" data-status="Published"><td><strong>Dawn Raid Awareness</strong><br><span class="muted">Competition law awareness</span></td><td>Pre-assessment</td><td>10</td><td>80%</td><td>1</td><td><span class="tag published">Published</span></td><td><button class="btn mini" onclick="preview('Dawn Raid Awareness')">Preview</button></td></tr>
+ <tr data-type="Knowledge check" data-status="Draft"><td><strong>Information Security Basics</strong><br><span class="muted">Security learning module</span></td><td>Knowledge check</td><td>8</td><td>75%</td><td>3</td><td><span class="tag draft">Draft</span></td><td><button class="btn mini" onclick="preview('Information Security Basics')">Preview</button></td></tr>
+ <tr data-type="Final assessment" data-status="Under Review"><td><strong>Code of Conduct</strong><br><span class="muted">Ethics and conduct</span></td><td>Final assessment</td><td>15</td><td>80%</td><td>2</td><td><span class="tag review">Under Review</span></td><td><button class="btn mini" onclick="preview('Code of Conduct')">Preview</button></td></tr>
+ </tbody></table></div>
+</section>
+<div class="two">
+ <section class="card"><div class="cardhead"><div><h2>Assessment Rules</h2><p>Set consistent evaluation conditions.</p></div></div>
+ <div class="builder">
+  <div class="field"><label>Default pass mark</label><select><option>80%</option><option>70%</option><option>75%</option><option>90%</option></select></div>
+  <div class="field"><label>Default time limit</label><select><option>30 minutes</option><option>15 minutes</option><option>45 minutes</option><option>60 minutes</option><option>No time limit</option></select></div>
+  <div class="field"><label>Default attempts</label><select><option>2 attempts</option><option>1 attempt</option><option>3 attempts</option><option>Unlimited</option></select></div>
+  <div class="field"><label>Question order</label><select><option>Randomised</option><option>Fixed order</option></select></div>
+ </div>
+ <label class="checkrow"><input type="checkbox" checked> Show results after submission</label>
+ <label class="checkrow"><input type="checkbox"> Allow learners to review correct answers</label>
+ <label class="checkrow"><input type="checkbox" checked> Record each attempt in learner training history</label>
+ <div class="callout">Assessment rules shown here are prototype controls. Final policies should be configurable per assessment and governed by administrator permissions.</div>
+ </section>
+ <section class="card"><div class="cardhead"><div><h2>Recent Results</h2><p>Illustrative assessment activity.</p></div><button class="btn mini" onclick="toast('Detailed results reporting will connect to learner attempts.')">View Results</button></div>
+ <div class="tablewrap"><table style="min-width:0"><thead><tr><th>Learner</th><th>Assessment</th><th>Score</th><th>Result</th></tr></thead><tbody>
+ <tr><td>Alex M.</td><td>OHS Awareness</td><td>100%</td><td><span class="tag published">Passed</span></td></tr>
+ <tr><td>Sam K.</td><td>Dawn Raid</td><td>90%</td><td><span class="tag published">Passed</span></td></tr>
+ <tr><td>Jordan P.</td><td>Info Security</td><td>65%</td><td><span class="tag draft">Not passed</span></td></tr>
+ </tbody></table></div></section>
+</div>
+</section></main></div>
+<div class="modal" id="modal"><div class="dialog">
+ <div class="row"><h2>Create Assessment</h2><button class="btn mini" onclick="closeModal()">✕</button></div>
+ <div class="builder">
+  <div class="field"><label>Assessment title</label><input id="newTitle" placeholder="Enter assessment name"></div>
+  <div class="field"><label>Assessment type</label><select id="newType"><option>Pre-assessment</option><option>Knowledge check</option><option>Final assessment</option></select></div>
+  <div class="field"><label>Pass mark (%)</label><input type="number" min="1" max="100" value="80"></div>
+  <div class="field"><label>Time limit (minutes)</label><input type="number" min="0" value="30"></div>
+  <div class="field"><label>Maximum attempts</label><select><option>1</option><option selected>2</option><option>3</option><option>Unlimited</option></select></div>
+  <div class="field"><label>Question selection</label><select><option>Randomised from question bank</option><option>Fixed question set</option></select></div>
+ </div>
+ <div class="question"><strong>Question formats supported in the planned assessment engine</strong><label>✓ Single-answer multiple choice</label><label>✓ Multiple-correct answers</label><label>✓ True / False</label><label>✓ Scenario-based questions</label></div>
+ <div class="field"><label>Instructions for learners</label><textarea placeholder="Enter assessment instructions..."></textarea></div>
+ <div class="dialogfoot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveDraft()">Save Assessment Draft</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+function openModal(){document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3000)}
+function saveDraft(){let t=document.getElementById('newTitle').value.trim();if(!t){toast('Please enter an assessment title.');return}toast('Assessment draft captured in this prototype. Database saving is not connected.');closeModal()}
+function preview(name){toast('Preview requested: '+name+'. Question content will be connected through the assessment builder.')}
+function filterRows(){let q=document.getElementById('search').value.toLowerCase(),ty=document.getElementById('type').value,st=document.getElementById('status').value;document.querySelectorAll('#assessmentTable tbody tr').forEach(r=>{let match=r.innerText.toLowerCase().includes(q)&&(!ty||r.dataset.type===ty)&&(!st||r.dataset.status===st);r.style.display=match?'':'none'})}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script>
+</body></html>
