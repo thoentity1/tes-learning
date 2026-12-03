@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#081827">
-  <meta name="description" content="TES Learning — employee learning, development and training management.">
+  <meta name="description" content="TES Learning — connected learner, manager and administrator workspaces.">
   <title>TES Learning | Learning Hub</title>
   <style>
     :root {
@@ -104,6 +104,24 @@
     .empty { display: none; padding: 25px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 13px; font-size: 12px; }
     footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 15px; color: #6f8798; font-size: 10px; }
     .toast { position: fixed; right: 22px; bottom: 22px; max-width: 340px; padding: 13px 16px; border-radius: 11px; background: #173d4a; border: 1px solid rgba(33,199,183,.4); color: #d9fffa; box-shadow: var(--shadow); font-size: 12px; display: none; z-index: 20; }
+
+    .nav-group { margin-top: 4px; }
+    .nav-group summary { list-style: none; cursor: pointer; display:flex; align-items:center; justify-content:space-between; padding:10px 11px; color:#d6e5ed; font-size:12px; font-weight:800; border-radius:9px; background:#10283b; border:1px solid var(--line); }
+    .nav-group summary::-webkit-details-marker { display:none; }
+    .nav-group summary:after { content:'＋'; color:var(--teal-soft); }
+    .nav-group[open] summary:after { content:'−'; }
+    .nav-group .nav { margin-top:6px; }
+    .nav-group .nav a { padding:8px 10px; font-size:11px; }
+    .nav-divider { height:1px; background:var(--line); margin:10px 4px; }
+    .quick-card { text-decoration:none; }
+    .course-card { display:block; color:inherit; text-decoration:none; }
+    .workspace-links { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .workspace-links a { border:1px solid rgba(155,240,230,.25); background:rgba(8,24,39,.25); color:#d7f8f3; padding:9px 12px; border-radius:9px; font-size:11px; font-weight:700; }
+    .workspace-links a:hover { border-color:var(--teal); background:#143149; }
+    .section-link { display:inline-block; border:1px solid rgba(155,240,230,.25); border-radius:9px; padding:8px 11px; color:var(--teal-soft); font-size:11px; font-weight:700; }
+    .section-link:hover { background:#15354a; }
+    .nav-note { color:#7890a2; font-size:10px; line-height:1.5; padding:0 10px; }
+
     @media(max-width:1050px) { .app{grid-template-columns:215px minmax(0,1fr)} .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
     @media(max-width:720px) { .app{display:block}.sidebar{position:static;padding:15px 16px;gap:13px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:4px}.sidebar nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav-label,.sidebar-bottom{display:none}.nav a{white-space:nowrap;padding:9px 11px}.nav-icon{display:none}main{padding:18px 15px 28px}.topbar{margin-bottom:17px}.profile-name,.profile-role{display:none}.hero-row{display:block}.hero .primary-btn{margin-top:19px}.section-head{align-items:start;flex-direction:column}.search-wrap{width:100%}.stats{grid-template-columns:1fr 1fr}.course-grid{grid-template-columns:1fr 1fr}footer{display:block;line-height:1.8} }
     @media(max-width:470px) { .quick-actions{grid-template-columns:1fr 1fr;gap:8px}.quick-card{padding:11px;gap:8px}.quick-icon{flex-basis:31px;height:31px}.quick-card strong{font-size:10px}.quick-card small{font-size:9px}.course-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.mandatory-banner{align-items:flex-start;flex-direction:column} }
@@ -112,28 +130,76 @@
 <body>
 <div class="app">
   <aside class="sidebar">
-    <a class="brand" href="index.html" aria-label="TES Learning home">
-      <span class="brand-mark">TES</span>
-      <span class="brand-name">THE ENTITY SOLUTIONS<small>TES LEARNING</small></span>
-    </a>
+    <div class="brand"><div class="brand-mark">TES</div><div class="brand-name">THE ENTITY SOLUTIONS<small>TES LEARNING</small></div></div>
     <div>
-      <div class="nav-label">Learning workspace</div>
-      <nav class="nav" aria-label="Main navigation">
-        <a class="active" href="#home"><span class="nav-icon">⌂</span>Learning Home</a>
-        <a href="#my-learning"><span class="nav-icon">▣</span>My Learning</a>
-        <a href="#catalogue"><span class="nav-icon">▤</span>Learning Catalogue</a>
-        <a href="#mandatory"><span class="nav-icon">✓</span>Mandatory Training</a>
-        <a href="#records"><span class="nav-icon">▧</span>Training Records</a>
+      <div class="nav-label">Learner workspace</div>
+      <nav class="nav" aria-label="Learner navigation">
+        <a class="active" href="index.html"><span class="nav-icon">⌂</span>Learning Home</a>
+        <a href="my-learning.html"><span class="nav-icon">▣</span>My Learning</a>
+        <a href="course-player.html"><span class="nav-icon">▶</span>Course Player</a>
+        <a href="course-catalogue.html"><span class="nav-icon">▤</span>Learning Catalogue</a>
+        <a href="course.html"><span class="nav-icon">▤</span>Course Library</a>
+        <a href="learning-paths.html"><span class="nav-icon">⌁</span>Learning Paths</a>
+        <a href="mandatory-training.html"><span class="nav-icon">✓</span>Mandatory Training</a>
+        <a href="assessments.html"><span class="nav-icon">✎</span>Assessments</a>
+        <a href="assessment-player.html"><span class="nav-icon">▷</span>Assessment Player</a>
+        <a href="assessment-results.html"><span class="nav-icon">▥</span>Assessment Results</a>
+        <a href="training-records.html"><span class="nav-icon">▧</span>Training Records</a>
       </nav>
     </div>
     <div>
       <div class="nav-label">Growth & development</div>
-      <nav class="nav">
-        <a href="#skills"><span class="nav-icon">◇</span>Skills Profile</a>
-        <a href="#feedback"><span class="nav-icon">◎</span>Feedback Requests</a>
+      <nav class="nav" aria-label="Growth and development">
+        <a href="skills.html"><span class="nav-icon">◇</span>Skills Profile</a>
+        <a href="skills-comparison.html"><span class="nav-icon">⇄</span>Skills Comparison</a>
+        <a href="feedback.html"><span class="nav-icon">◎</span>Feedback Requests</a>
+        <a href="employee-profile.html"><span class="nav-icon">◉</span>Employee Profile</a>
       </nav>
     </div>
-    <div class="sidebar-bottom">A learning culture for every team.<br><strong>Learn · Grow · Achieve</strong></div>
+    <div class="nav-divider"></div>
+    <details class="nav-group">
+      <summary>Manager workspace</summary>
+      <nav class="nav" aria-label="Manager workspace">
+        <a href="learning-admin-manager-dashboard.html"><span class="nav-icon">▦</span>Manager Dashboard</a>
+        <a href="manager-team-members.html"><span class="nav-icon">♧</span>Team Members</a>
+        <a href="learning-admin-team-learning.html"><span class="nav-icon">▣</span>Team Learning</a>
+        <a href="manager-learning-assignment.html"><span class="nav-icon">＋</span>Learning Assignment</a>
+        <a href="manager-assignment-history.html"><span class="nav-icon">◷</span>Assignment History</a>
+        <a href="manager--course-approval-enrolment.html"><span class="nav-icon">✓</span>Course Approval & Enrolment</a>
+        <a href="manager-mandatory-training.html"><span class="nav-icon">!</span>Mandatory Training</a>
+        <a href="manager-training-progress-completion.html"><span class="nav-icon">▥</span>Training Progress</a>
+        <a href="manager-skills.html"><span class="nav-icon">◇</span>Team Skills</a>
+        <a href="manager-development-plans.html"><span class="nav-icon">↗</span>Development Plans</a>
+        <a href="manager-feedback-reviews.html"><span class="nav-icon">◎</span>Feedback & Reviews</a>
+        <a href="manager-training-budget-cost-approval"><span class="nav-icon">R</span>Training Budget Approval</a>
+      </nav>
+    </details>
+    <details class="nav-group">
+      <summary>Administrator workspace</summary>
+      <nav class="nav" aria-label="Administrator workspace">
+        <a href="learning-admin-dashboard.html"><span class="nav-icon">▦</span>Admin Dashboard</a>
+        <a href="admin.html"><span class="nav-icon">⚙</span>Admin Home</a>
+        <a href="learning-admin-courses.html"><span class="nav-icon">▤</span>Course Management</a>
+        <a href="learning-admin-learners.html"><span class="nav-icon">♧</span>Learner Management</a>
+        <a href="learning-admin-assignments.html"><span class="nav-icon">＋</span>Assignments</a>
+        <a href="learning-admin-mandatory-programmes.html"><span class="nav-icon">✓</span>Mandatory Programmes</a>
+        <a href="learning-admin-assessment-builder.html"><span class="nav-icon">✎</span>Assessment Builder</a>
+        <a href="learning-admin-paths.html"><span class="nav-icon">⌁</span>Learning Paths</a>
+        <a href="learning-admin-skills-management.html"><span class="nav-icon">◇</span>Skills Management</a>
+        <a href="learning-admin-certificates.html"><span class="nav-icon">▧</span>Certificates</a>
+        <a href="learning-admin-reports.html"><span class="nav-icon">▥</span>Reports & Analytics</a>
+        <a href="learning-admin-notifications.html"><span class="nav-icon">♧</span>Notifications</a>
+        <a href="learning-admin-roles-permissions.html"><span class="nav-icon">▣</span>Roles & Permissions</a>
+        <a href="learning-admin-organisational-structure.html"><span class="nav-icon">⌂</span>Organisation Structure</a>
+        <a href="learning-admin-user-management.html"><span class="nav-icon">♙</span>User Management</a>
+        <a href="learning-admin-feedback.html"><span class="nav-icon">◎</span>Feedback Management</a>
+        <a href="learning-admin-audit.html"><span class="nav-icon">◷</span>Audit Log</a>
+        <a href="learning-admin-system-settings.html"><span class="nav-icon">⚙</span>System Settings</a>
+        <a href="learning-admin-compliance.html"><span class="nav-icon">✓</span>Compliance Monitoring</a>
+        <a href="learning-admin-compliance-reports.html"><span class="nav-icon">▥</span>Compliance Reports</a>
+      </nav>
+    </details>
+    <div class="sidebar-bottom">A learning culture for every team.<br><strong>Learn · Grow · Achieve</strong><p class="nav-note">Navigation links open the existing HTML pages in this repository.</p></div>
   </aside>
 
   <main id="home">
@@ -151,16 +217,17 @@
           <div class="eyebrow">TES Learning · Your development space</div>
           <h1>Learn something.<br>Build your potential.</h1>
           <p>Welcome to your learning hub. Explore courses, complete assigned training, build your skills and keep your development journey moving forward.</p>
+          <div class="workspace-links" aria-label="Other workspaces"><a href="learning-admin-manager-dashboard.html">Open Manager Workspace →</a><a href="learning-admin-dashboard.html">Open Administrator Workspace →</a></div>
         </div>
         <button class="primary-btn" type="button" onclick="document.querySelector('#catalogue').scrollIntoView({behavior:'smooth'})">Explore learning <span aria-hidden="true">→</span></button>
       </div>
     </section>
 
     <section class="quick-actions" aria-label="Quick links">
-      <button class="quick-card" onclick="goTo('my-learning')"><span class="quick-icon">▣</span><span><strong>My assigned learning</strong><small>Courses and learning plans</small></span></button>
-      <button class="quick-card" onclick="goTo('mandatory')"><span class="quick-icon">✓</span><span><strong>Group mandatory training</strong><small>Required annual learning</small></span></button>
-      <button class="quick-card" onclick="goTo('catalogue')"><span class="quick-icon">⌕</span><span><strong>Learning catalogue</strong><small>Discover available courses</small></span></button>
-      <button class="quick-card" onclick="notify('External learning-provider integrations will be configured during the integration phase.')"><span class="quick-icon">↗</span><span><strong>External learning</strong><small>Connected learning providers</small></span></button>
+      <a class="quick-card" href="my-learning.html"><span class="quick-icon">▣</span><span><strong>My assigned learning</strong><small>Courses and learning plans</small></span></a>
+      <a class="quick-card" href="mandatory-training.html"><span class="quick-icon">✓</span><span><strong>Mandatory training</strong><small>Required annual learning</small></span></a>
+      <a class="quick-card" href="course-catalogue.html"><span class="quick-icon">⌕</span><span><strong>Learning catalogue</strong><small>Discover available courses</small></span></a>
+      <a class="quick-card" href="training-records.html"><span class="quick-icon">▧</span><span><strong>Training records</strong><small>Progress and completion history</small></span></a>
     </section>
 
     <section class="stats" id="my-learning" aria-label="Learning summary">
@@ -175,42 +242,42 @@
     </div>
 
     <div class="course-grid" id="courseGrid">
-      <article class="course-card" data-search="commercial thinking business strategy decisions power skills">
+      <a class="course-card" href="course-detail.html" data-search="commercial thinking business strategy decisions power skills">
         <div class="course-art"><span class="art-symbol">◈</span><span class="course-tag">Power Skills</span></div>
         <div class="course-body"><h3>Commercial Thinking</h3><p>Understand business value, customers and the decisions that shape performance.</p><div class="course-meta"><span>Self-paced learning</span><b>Explore →</b></div></div>
-      </article>
-      <article class="course-card" data-search="communication collaboration presentation power skills">
+      </a>
+      <a class="course-card" href="course-detail.html" data-search="communication collaboration presentation power skills">
         <div class="course-art alt"><span class="art-symbol">◌</span><span class="course-tag">Power Skills</span></div>
         <div class="course-body"><h3>Communication</h3><p>Strengthen everyday communication, listening and collaboration.</p><div class="course-meta"><span>Self-paced learning</span><b>Explore →</b></div></div>
-      </article>
-      <article class="course-card" data-search="consulting skills problem solving client power skills">
+      </a>
+      <a class="course-card" href="course-detail.html" data-search="consulting skills problem solving client power skills">
         <div class="course-art blue"><span class="art-symbol">⌘</span><span class="course-tag">Power Skills</span></div>
         <div class="course-body"><h3>Consulting Skills</h3><p>Develop structured problem-solving and practical client engagement skills.</p><div class="course-meta"><span>Learning pathway</span><b>Explore →</b></div></div>
-      </article>
-      <article class="course-card" data-search="creativity innovation design power skills">
+      </a>
+      <a class="course-card" href="course-detail.html" data-search="creativity innovation design power skills">
         <div class="course-art coral"><span class="art-symbol">✧</span><span class="course-tag">Power Skills</span></div>
         <div class="course-body"><h3>Creativity & Innovation</h3><p>Explore ways to generate ideas, experiment and improve how work gets done.</p><div class="course-meta"><span>Self-paced learning</span><b>Explore →</b></div></div>
-      </article>
-      <article class="course-card" data-search="leadership coaching management people development">
+      </a>
+      <a class="course-card" href="course-detail.html" data-search="leadership coaching management people development">
         <div class="course-art gold"><span class="art-symbol">♙</span><span class="course-tag">Leadership Academy</span></div>
         <div class="course-body"><h3>Leadership Development</h3><p>Build the capabilities needed to lead teams and support employee growth.</p><div class="course-meta"><span>Development pathway</span><b>Explore →</b></div></div>
-      </article>
-      <article class="course-card" data-search="cybersecurity data analytics emerging technology sustainability critical skills">
+      </a>
+      <a class="course-card" href="course-detail.html" data-search="cybersecurity data analytics emerging technology sustainability critical skills">
         <div class="course-art"><span class="art-symbol">⌬</span><span class="course-tag">Enterprise Critical Skills</span></div>
         <div class="course-body"><h3>Data & Digital Skills</h3><p>Build confidence in data, digital technologies and responsible innovation.</p><div class="course-meta"><span>Learning collection</span><b>Explore →</b></div></div>
-      </article>
+      </a>
     </div>
     <div class="empty" id="noResults">No learning items match your search. Try another keyword.</div>
 
-    <div class="section-head" id="mandatory"><div><h2>Group mandatory training</h2><p>Organisation-wide learning requirements and annual compliance training.</p></div><button class="text-link" onclick="notify('The mandatory training programme will open here when its course catalogue is configured.')">View programme →</button></div>
+    <div class="section-head" id="mandatory"><div><h2>Group mandatory training</h2><p>Organisation-wide learning requirements and annual compliance training.</p></div><a class="section-link" href="mandatory-training.html">View programme →</a></div>
     <section class="mandatory-banner">
       <div><h3>Stay up to date with required training</h3><p>View assigned compliance courses, due dates, completion requirements and learning resources in one place.</p></div>
       <span class="badge">Annual learning programme</span>
     </section>
 
-    <div class="section-head" id="records"><div><h2>Your learning record</h2><p>Keep track of completed courses, certificates and learning hours.</p></div><button class="text-link" onclick="notify('Training Records will include status filters, completion dates, certificates and course actions.')">Open training records →</button></div>
-    <div class="section-head" id="skills"><div><h2>Skills & development</h2><p>Build your skills profile and identify areas for further development.</p></div><button class="text-link" onclick="notify('Skills Profile will include skill ratings, proficiency levels and development targets.')">View skills →</button></div>
-    <div class="section-head" id="feedback"><div><h2>Feedback & growth</h2><p>Request feedback and use insights to guide your development.</p></div><button class="text-link" onclick="notify('Feedback Requests will support sending and receiving structured skills feedback.')">View feedback requests →</button></div>
+    <div class="section-head" id="records"><div><h2>Your learning record</h2><p>Keep track of completed courses, certificates and learning hours.</p></div><a class="section-link" href="training-records.html">Open training records →</a></div>
+    <div class="section-head" id="skills"><div><h2>Skills & development</h2><p>Build your skills profile and identify areas for further development.</p></div><a class="section-link" href="skills.html">View skills →</a></div>
+    <div class="section-head" id="feedback"><div><h2>Feedback & growth</h2><p>Request feedback and use insights to guide your development.</p></div><a class="section-link" href="feedback.html">View feedback requests →</a></div>
 
     <footer><span>© <span id="year"></span> The Entity Solutions (Pty) Ltd. All rights reserved.</span><span>TES Learning · Learn · Grow · Achieve</span></footer>
   </main>
@@ -240,9 +307,6 @@
   document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', function () {
     document.querySelectorAll('.nav a').forEach(item => item.classList.remove('active'));
     this.classList.add('active');
-  }));
-  document.querySelectorAll('.course-card').forEach(card => card.addEventListener('click', () => {
-    notify('Course catalogue and course launch will be connected to the TES Learning database in the next implementation stage.');
   }));
 </script>
 </body>
